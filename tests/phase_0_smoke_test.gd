@@ -3,14 +3,8 @@ extends SceneTree
 const MAIN_SCENE := preload("res://scenes/app/main.tscn")
 
 func _initialize() -> void:
-	var game_state := preload("res://scripts/autoload/game_state.gd").new()
-	game_state.name = &"GameState"
-	game_state.map_id = &"town"
-	game_state.spawn_id = &"home_road"
-	root.add_child(game_state)
-	var scene_router := preload("res://scripts/autoload/scene_router.gd").new()
-	scene_router.name = &"SceneRouter"
-	root.add_child(scene_router)
+	var scene_router := _get_or_add("res://scripts/autoload/scene_router.gd", &"SceneRouter")
+	_get_or_add("res://scripts/autoload/game_state.gd", &"GameState")
 
 	var main := MAIN_SCENE.instantiate()
 	root.add_child(main)
@@ -23,12 +17,26 @@ func _initialize() -> void:
 	main._unhandled_input(start_event)
 	_expect(not main.get_node("Interface/TitleScreen").visible, "Title screen dismisses on ui_accept.")
 
+	# Force a deterministic map regardless of any saved state.
+	scene_router.change_map(&"town", &"home_road")
+	await process_frame
+
 	var player := main.get_node("Player") as CharacterBody2D
 	_expect(player != null, "Player is present in the main scene.")
 	await _verify_movement(player)
 	await _verify_boundary_collision(player)
 	await _verify_pause(main, player)
 	quit()
+
+func _get_or_add(script_path: String, node_name: StringName) -> Node:
+	# Autoload nodes may already exist depending on how the tree was started.
+	var existing := root.get_node_or_null(NodePath(node_name))
+	if existing != null:
+		return existing
+	var instance: Node = load(script_path).new()
+	instance.name = node_name
+	root.add_child(instance)
+	return instance
 
 func _verify_movement(player: CharacterBody2D) -> void:
 	var start_x := player.position.x

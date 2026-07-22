@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/app/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="3_player"]
 [ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="4_debug"]
 [ext_resource type="Script" path="res://scripts/ui/status_hud.gd" id="5_status"]
 [ext_resource type="Script" path="res://scripts/ui/objective_hud.gd" id="6_objective"]
+[ext_resource type="Script" path="res://scripts/systems/time/day_lighting.gd" id="7_daylight"]
 
 [node name="Main" type="Node2D"]
 process_mode = 3
@@ -14,6 +15,9 @@ script = ExtResource("1_main")
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(160, 180)
+
+[node name="DayLighting" type="CanvasModulate" parent="."]
+script = ExtResource("7_daylight")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 layer = 2
@@ -28,9 +32,9 @@ color = Color(0.04, 0.07, 0.09, 0.94)
 
 [node name="Title" type="Label" parent="Interface/TitleScreen"]
 offset_left = 110.0
-offset_top = 76.0
+offset_top = 64.0
 offset_right = 530.0
-offset_bottom = 126.0
+offset_bottom = 114.0
 theme_override_colors/font_color = Color(0.95, 0.87, 0.67, 1)
 theme_override_colors/font_outline_color = Color(0.14, 0.09, 0.06, 1)
 theme_override_constants/outline_size = 6
@@ -40,53 +44,63 @@ horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Interface/TitleScreen"]
 offset_left = 110.0
-offset_top = 132.0
+offset_top = 122.0
 offset_right = 530.0
-offset_bottom = 156.0
+offset_bottom = 146.0
 theme_override_colors/font_color = Color(0.72, 0.79, 0.77, 1)
 theme_override_font_sizes/font_size = 14
-text = "A quiet new life by the northern water"
+text = "A quiet new life in an Alaskan town"
 horizontal_alignment = 1
 
 [node name="Menu" type="Control" parent="Interface/TitleScreen"]
 
-[node name="StartButton" type="Button" parent="Interface/TitleScreen/Menu"]
+[node name="ContinueButton" type="Button" parent="Interface/TitleScreen/Menu"]
 offset_left = 230.0
-offset_top = 195.0
+offset_top = 164.0
+offset_right = 410.0
+offset_bottom = 194.0
+theme_override_font_sizes/font_size = 15
+text = "CONTINUE"
+
+[node name="NewGameButton" type="Button" parent="Interface/TitleScreen/Menu"]
+offset_left = 230.0
+offset_top = 202.0
 offset_right = 410.0
 offset_bottom = 232.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.16, 0.1, 1)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 16
-text = "CONTINUE"
+theme_override_font_sizes/font_size = 15
+text = "NEW GAME"
 
 [node name="SettingsButton" type="Button" parent="Interface/TitleScreen/Menu"]
 offset_left = 230.0
 offset_top = 240.0
 offset_right = 410.0
 offset_bottom = 270.0
-theme_override_colors/font_color = Color(0.72, 0.79, 0.77, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 15
 text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="Interface/TitleScreen/Menu"]
+offset_left = 230.0
+offset_top = 278.0
+offset_right = 410.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 15
+text = "QUIT"
 
 [node name="Settings" type="Control" parent="Interface/TitleScreen"]
 visible = false
 
-[node name="Panel" type="ColorRect" parent="Interface/TitleScreen/Settings"]
+[node name="Panel" type="Panel" parent="Interface/TitleScreen/Settings"]
 offset_left = 170.0
-offset_top = 145.0
+offset_top = 140.0
 offset_right = 470.0
-offset_bottom = 270.0
-color = Color(0.13, 0.17, 0.18, 1)
+offset_bottom = 280.0
 
 [node name="Title" type="Label" parent="Interface/TitleScreen/Settings/Panel"]
 offset_left = 20.0
 offset_top = 14.0
 offset_right = 280.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(0.95, 0.87, 0.67, 1)
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
 theme_override_font_sizes/font_size = 16
 text = "SETTINGS"
 
@@ -95,55 +109,51 @@ offset_left = 20.0
 offset_top = 50.0
 offset_right = 280.0
 offset_bottom = 76.0
-theme_override_colors/font_color = Color(0.72, 0.79, 0.77, 1)
+theme_override_colors/font_color = Color(0.32, 0.26, 0.18, 1)
 theme_override_font_sizes/font_size = 12
-text = "Audio and accessibility controls\nwill live here."
+text = "Audio and accessibility controls
+will live here."
 
 [node name="BackButton" type="Button" parent="Interface/TitleScreen/Settings/Panel"]
 offset_left = 178.0
-offset_top = 88.0
+offset_top = 96.0
 offset_right = 280.0
-offset_bottom = 116.0
+offset_bottom = 126.0
 text = "BACK"
 
 [node name="Hint" type="Label" parent="Interface/TitleScreen"]
 offset_left = 110.0
-offset_top = 264.0
+offset_top = 318.0
 offset_right = 530.0
-offset_bottom = 288.0
+offset_bottom = 338.0
 theme_override_colors/font_color = Color(0.63, 0.68, 0.65, 1)
 theme_override_font_sizes/font_size = 11
-text = "Press Enter to begin"
+text = "Press Enter to continue"
 horizontal_alignment = 1
 
 [node name="StatusHud" type="Label" parent="Interface"]
-offset_left = 430.0
-offset_top = 12.0
-offset_right = 632.0
-offset_bottom = 36.0
-theme_override_colors/font_color = Color(0.96, 0.91, 0.75, 1)
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 176.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
 theme_override_font_sizes/font_size = 12
-horizontal_alignment = 2
 script = ExtResource("5_status")
 
 [node name="ObjectiveHud" type="Label" parent="Interface"]
-offset_left = 176.0
-offset_top = 12.0
-offset_right = 422.0
-offset_bottom = 36.0
-theme_override_colors/font_color = Color(0.96, 0.91, 0.75, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
-theme_override_constants/outline_size = 3
+offset_left = 8.0
+offset_top = 66.0
+offset_right = 240.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
 theme_override_font_sizes/font_size = 11
-horizontal_alignment = 1
 script = ExtResource("6_objective")
 
-[node name="JobBoardPanel" type="ColorRect" parent="Interface"]
+[node name="JobBoardPanel" type="Panel" parent="Interface"]
 offset_left = 402.0
 offset_top = 50.0
 offset_right = 632.0
 offset_bottom = 230.0
-color = Color(0.92, 0.86, 0.72, 0.98)
 visible = false
 
 [node name="Title" type="Label" parent="Interface/JobBoardPanel"]
@@ -151,7 +161,7 @@ offset_left = 14.0
 offset_top = 12.0
 offset_right = 216.0
 offset_bottom = 36.0
-theme_override_colors/font_color = Color(0.16, 0.12, 0.09, 1)
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
 theme_override_font_sizes/font_size = 16
 text = "JOB DETAILS"
 
@@ -160,9 +170,13 @@ offset_left = 14.0
 offset_top = 46.0
 offset_right = 216.0
 offset_bottom = 130.0
-theme_override_colors/font_color = Color(0.16, 0.12, 0.09, 1)
+theme_override_colors/font_color = Color(0.32, 0.26, 0.18, 1)
 theme_override_font_sizes/font_size = 12
-text = "Harbor Supply Run\n\nCarry supplies to the harbor shed.\n\nReward: $25"
+text = "Harbor Supply Run
+
+Carry supplies to the harbor shed.
+
+Reward: $25"
 
 [node name="Accept" type="Label" parent="Interface/JobBoardPanel"]
 offset_left = 14.0
@@ -176,7 +190,14 @@ theme_override_font_sizes/font_size = 13
 text = "[ENTER] ACCEPT JOB"
 horizontal_alignment = 1
 
-[node name="PausePanel" type="ColorRect" parent="Interface"]
+[node name="PausePanel" type="Control" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Interface/PausePanel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -185,17 +206,70 @@ grow_vertical = 2
 color = Color(0.04, 0.08, 0.1, 0.75)
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Interface/PausePanel"]
+[node name="Center" type="CenterContainer" parent="Interface/PausePanel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.96, 0.91, 0.75, 1)
-theme_override_font_sizes/font_size = 24
-text = "PAUSED\n\nPress Esc to continue"
+
+[node name="Panel" type="PanelContainer" parent="Interface/PausePanel/Center"]
+
+[node name="VBox" type="VBoxContainer" parent="Interface/PausePanel/Center/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Interface/PausePanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 30)
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
+theme_override_font_sizes/font_size = 18
+text = "PAUSED"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Interface/PausePanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 32)
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="Interface/PausePanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 32)
+text = "SETTINGS"
+
+[node name="SaveQuitButton" type="Button" parent="Interface/PausePanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(180, 32)
+text = "SAVE AND QUIT"
+
+[node name="SettingsPanel" type="Panel" parent="Interface/PausePanel"]
+visible = false
+offset_left = 200.0
+offset_top = 110.0
+offset_right = 440.0
+offset_bottom = 260.0
+
+[node name="Title" type="Label" parent="Interface/PausePanel/SettingsPanel"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 224.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
+theme_override_font_sizes/font_size = 16
+text = "SETTINGS"
+
+[node name="Text" type="Label" parent="Interface/PausePanel/SettingsPanel"]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 224.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.32, 0.26, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+text = "Audio and accessibility controls
+will live here."
+
+[node name="BackButton" type="Button" parent="Interface/PausePanel/SettingsPanel"]
+offset_left = 130.0
+offset_top = 100.0
+offset_right = 224.0
+offset_bottom = 132.0
+text = "BACK"
 
 [node name="DebugOverlay" type="CanvasLayer" parent="."]
 layer = 3
@@ -204,9 +278,9 @@ player_path = NodePath("../../Player")
 
 [node name="Panel" type="ColorRect" parent="DebugOverlay"]
 offset_left = 8.0
-offset_top = 8.0
+offset_top = 296.0
 offset_right = 160.0
-offset_bottom = 68.0
+offset_bottom = 356.0
 color = Color(0.02, 0.03, 0.04, 0.72)
 mouse_filter = 2
 
@@ -221,6 +295,12 @@ theme_override_colors/font_color = Color(0.8, 1, 0.78, 1)
 theme_override_font_sizes/font_size = 11
 text = "DEBUG"
 
-[connection signal="pressed" from="Interface/TitleScreen/Menu/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Interface/TitleScreen/Menu/ContinueButton" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Interface/TitleScreen/Menu/NewGameButton" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="Interface/TitleScreen/Menu/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Interface/TitleScreen/Menu/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Interface/TitleScreen/Settings/Panel/BackButton" to="." method="_on_settings_back_pressed"]
+[connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/SettingsButton" to="." method="_on_pause_settings_pressed"]
+[connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/SaveQuitButton" to="." method="_on_save_quit_pressed"]
+[connection signal="pressed" from="Interface/PausePanel/SettingsPanel/BackButton" to="." method="_on_pause_settings_back_pressed"]

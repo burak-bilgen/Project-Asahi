@@ -100,6 +100,21 @@ def wall_timber(rng: random.Random) -> Image.Image:
     return image
 
 
+def light_gradient() -> Image.Image:
+    """Soft radial falloff used by PointLight2D night glows."""
+    size = 128
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    center = size // 2
+    for radius in range(center, 0, -1):
+        alpha = int(255 * (1.0 - radius / center) ** 1.6)
+        draw.ellipse(
+            [center - radius, center - radius, center + radius, center + radius],
+            fill=(255, 255, 255, alpha),
+        )
+    return image
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tiles = {
@@ -117,6 +132,10 @@ def main() -> None:
         rng = random.Random(f"asahi-foundation-{name}")
         builder(rng).save(OUT_DIR / f"{name}.png")
         print(f"wrote {name}.png")
+    effects_dir = OUT_DIR.parent / "effects"
+    effects_dir.mkdir(parents=True, exist_ok=True)
+    light_gradient().save(effects_dir / "light_gradient.png")
+    print("wrote light_gradient.png (effects)")
 
 
 if __name__ == "__main__":

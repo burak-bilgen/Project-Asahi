@@ -1,8 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps/home_map.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
 [ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="3_exit"]
+[ext_resource type="Texture2D" path="res://assets/art/effects/light_gradient.png" id="4_glow"]
+[ext_resource type="Script" path="res://scripts/systems/time/night_light.gd" id="5_nightlight"]
 
 [sub_resource type="RectangleShape2D" id="bed_shape"]
 size = Vector2(72, 44)
@@ -24,7 +26,7 @@ script = ExtResource("1_map")
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Bed" type="Node2D" parent="Props"]
-position = Vector2(176, 60)
+position = Vector2(176, 232)
 
 [node name="Frame" type="Polygon2D" parent="Props/Bed"]
 polygon = PackedVector2Array(0, 0, 72, 0, 72, 44, 0, 44)
@@ -85,6 +87,14 @@ shape = SubResource("table_shape")
 [node name="UpgradeZone" type="Marker2D" parent="Props"]
 position = Vector2(424, 258)
 
+[node name="InteriorLight" type="PointLight2D" parent="Props"]
+position = Vector2(320, 180)
+texture = ExtResource("4_glow")
+color = Color(1, 0.86, 0.62, 1)
+texture_scale = 3.6
+script = ExtResource("5_nightlight")
+glow_energy = 0.55
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="ExitToTown" type="Area2D" parent="Interactables"]
@@ -114,10 +124,10 @@ visible = false
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="bedroom_door" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(320, 258)
+position = Vector2(330, 250)
 
 [node name="bedside" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(258, 82)
+position = Vector2(258, 254)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
 

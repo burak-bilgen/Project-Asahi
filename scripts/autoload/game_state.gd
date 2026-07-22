@@ -3,6 +3,7 @@ extends Node
 ## Authoritative runtime state. Values here are serializable, never scene nodes.
 const START_TIME_MINUTES := 8 * 60
 const MINUTES_PER_REAL_SECOND := 2.0
+const DAY_NAMES := ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 var is_paused: bool = false
 var day: int = 1
@@ -22,8 +23,26 @@ func _process(delta: float) -> void:
 	_time_remainder -= elapsed_minutes
 	time_minutes = (time_minutes + elapsed_minutes) % (24 * 60)
 
+func reset_to_defaults() -> void:
+	day = 1
+	time_minutes = START_TIME_MINUTES
+	weather_id = &"clear"
+	map_id = &"home"
+	spawn_id = &"bedroom_door"
+	money = 45
+	active_job_id = &""
+	_time_remainder = 0.0
+
+func get_day_name() -> String:
+	return DAY_NAMES[(day - 1) % DAY_NAMES.size()]
+
 func get_time_text() -> String:
-	return "%02d:%02d" % [floori(time_minutes / 60.0), time_minutes % 60]
+	var hour := floori(time_minutes / 60.0)
+	var suffix := "AM" if hour < 12 else "PM"
+	var hour12: int = hour % 12
+	if hour12 == 0:
+		hour12 = 12
+	return "%d:%02d %s" % [hour12, time_minutes % 60, suffix]
 
 func set_paused(value: bool) -> void:
 	if is_paused == value:

@@ -1,10 +1,12 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps/town_map.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
 [ext_resource type="Script" path="res://scripts/maps/placeholder_building.gd" id="3_building"]
 [ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="4_exit"]
 [ext_resource type="Script" path="res://scripts/maps/job_board.gd" id="5_board"]
+[ext_resource type="Texture2D" path="res://assets/art/effects/light_gradient.png" id="6_glow"]
+[ext_resource type="Script" path="res://scripts/systems/time/night_light.gd" id="7_nightlight"]
 
 [sub_resource type="RectangleShape2D" id="board_shape"]
 size = Vector2(64, 40)
@@ -91,6 +93,13 @@ position = Vector2(0, -2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostLeft/Solid"]
 shape = SubResource("lamp_shape")
 
+[node name="Glow" type="PointLight2D" parent="Props/LampPostLeft"]
+position = Vector2(0, -28)
+texture = ExtResource("6_glow")
+color = Color(1, 0.82, 0.55, 1)
+texture_scale = 1.6
+script = ExtResource("7_nightlight")
+
 [node name="LampPostRight" type="Node2D" parent="Props"]
 position = Vector2(470, 130)
 
@@ -108,6 +117,13 @@ position = Vector2(0, -2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostRight/Solid"]
 shape = SubResource("lamp_shape")
 
+[node name="Glow" type="PointLight2D" parent="Props/LampPostRight"]
+position = Vector2(0, -28)
+texture = ExtResource("6_glow")
+color = Color(1, 0.82, 0.55, 1)
+texture_scale = 1.6
+script = ExtResource("7_nightlight")
+
 [node name="LampPostShore" type="Node2D" parent="Props"]
 position = Vector2(390, 208)
 
@@ -124,6 +140,13 @@ position = Vector2(0, -2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostShore/Solid"]
 shape = SubResource("lamp_shape")
+
+[node name="Glow" type="PointLight2D" parent="Props/LampPostShore"]
+position = Vector2(0, -28)
+texture = ExtResource("6_glow")
+color = Color(1, 0.82, 0.55, 1)
+texture_scale = 1.6
+script = ExtResource("7_nightlight")
 
 [node name="Bench" type="Node2D" parent="Props"]
 position = Vector2(150, 258)
@@ -248,7 +271,7 @@ visible = false
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="home_road" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(95, 140)
+position = Vector2(95, 148)
 
 [node name="pier" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(354, 292)

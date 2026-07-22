@@ -1,5 +1,24 @@
 # Project Asahi Art Direction
 
+## Art bible boards
+
+Two reference boards are the source of truth for look and feel:
+
+- `docs/art/art_bible.png` — style, palette groups, seasons, tile/prop/building rosters, UI principles, NPC and vehicle examples.
+- `docs/art/art_bible_winter_concept.png` — the hero mood: an Alaskan lakeside winter sunset with warm lamps and lived-in props.
+
+Both boards are concept references only; production assets still follow the licensing rule at the bottom of this document.
+
+Decisions adopted from the boards:
+
+- Setting is a quiet **Alaskan town** between mountains and cold water.
+- Top-down / slight isometric pixel art, 32×32 tiles, medium density, soft lighting, **no black outlines**, handcrafted feel.
+- Palette works in four groups: warm accents, nature, winter, neutrals.
+- Buildings to grow toward: player cabin, general store, café, garage, town hall, harbor shed.
+- Props that signal "lived-in": bench, lamppost, fence, notice board, trash bin, rocks, bushes.
+- Day-period lighting (morning / afternoon / sunset / night) and weather (sunny / rainy / snowing / foggy) are core atmosphere, not polish.
+- UI is minimal and contextual: day name + 12-hour time + money in one cluster, one current-job card, `[E] Verb` prompts.
+
 ## Visual north star
 
 Project Asahi is a **handcrafted coastal-town work-life game**, not a farming fantasy. Its world should feel lived-in, weathered, and quietly hopeful: wet timber, harbor lights, cold water, practical buildings, warm windows, and the evidence of ordinary work.

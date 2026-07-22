@@ -11,7 +11,16 @@ script = ExtResource("1_controller")
 
 [node name="Body" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(-9, -11, 9, -11, 9, 11, -9, 11)
-color = Color(0.95, 0.73, 0.37, 1)
+color = Color(0.29, 0.42, 0.478, 1)
+
+[node name="Head" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-5, -12, -3.5, -15.5, 0, -17, 3.5, -15.5, 5, -12, 3.5, -8.5, 0, -7, -3.5, -8.5)
+color = Color(0.878, 0.71, 0.561, 1)
+
+[node name="FacingMarker" type="Polygon2D" parent="."]
+position = Vector2(0, 8)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
+color = Color(0.161, 0.125, 0.082, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_player")
@@ -22,4 +31,5 @@ limit_left = 0
 limit_top = 0
 limit_right = 640
 limit_bottom = 360
-position_smoothing_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

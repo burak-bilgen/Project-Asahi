@@ -1,54 +1,96 @@
 extends Node2D
 
-@onready var pause_panel: Control = $Interface/PausePanel
 @onready var title_screen: Control = $Interface/TitleScreen
+@onready var pause_panel: Control = $Interface/PausePanel
+@onready var pause_settings: Control = $Interface/PausePanel/SettingsPanel
+@onready var continue_button: Button = $Interface/TitleScreen/Menu/ContinueButton
+@onready var _save_service: Variant = get_node_or_null("/root/SaveService")
+@onready var _game_state: Variant = get_node_or_null("/root/GameState")
+@onready var _scene_router: Variant = get_node_or_null("/root/SceneRouter")
 
 func _ready() -> void:
 	pause_panel.hide()
-	var save_service: Variant = get_node_or_null("/root/SaveService")
-	var game_state: Variant = get_node_or_null("/root/GameState")
-	if save_service != null and game_state != null:
-		save_service.load_game_state(game_state)
-	var scene_router: Variant = get_node_or_null("/root/SceneRouter")
-	if scene_router != null and game_state != null:
-		scene_router.register_host(self)
-		scene_router.change_map(game_state.map_id, game_state.spawn_id)
+	pause_settings.hide()
+	_apply_ui_theme()
+	if _save_service != null and _game_state != null:
+		_save_service.load_game_state(_game_state)
+	if _scene_router != null and _game_state != null:
+		_scene_router.register_host(self)
+		_scene_router.change_map(_game_state.map_id, _game_state.spawn_id)
+	continue_button.disabled = _save_service == null or not _save_service.has_save()
 	title_screen.show()
+	$Interface/StatusHud.hide()
+	$Interface/ObjectiveHud.hide()
 	$Player.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _exit_tree() -> void:
-	var save_service: Variant = get_node_or_null("/root/SaveService")
-	var game_state: Variant = get_node_or_null("/root/GameState")
-	if save_service != null and game_state != null:
-		save_service.save_game_state(game_state)
+	if _save_service != null and _game_state != null:
+		_save_service.save_game_state(_game_state)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if title_screen.visible and event.is_action_pressed("ui_accept"):
-		_start_game()
-		get_viewport().set_input_as_handled()
+	if title_screen.visible:
+		if event.is_action_pressed("ui_accept"):
+			if continue_button.disabled:
+				_start_new_game()
+			else:
+				_start_game()
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("accept_job") and $Interface/JobBoardPanel.visible:
-		var job_state: Variant = get_node_or_null("/root/GameState")
-		if job_state != null:
-			job_state.accept_delivery_job()
+		if _game_state != null:
+			_game_state.accept_delivery_job()
 		$Interface/JobBoardPanel.hide()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pause"):
-		var game_state: Variant = get_node_or_null("/root/GameState")
-		if game_state == null:
-			push_error("GameState autoload is unavailable; pause cannot be toggled.")
-			return
-		game_state.set_paused(not game_state.is_paused)
-		pause_panel.visible = game_state.is_paused
+		_toggle_pause()
 		get_viewport().set_input_as_handled()
+
+func _toggle_pause() -> void:
+	if _game_state == null:
+		push_error("GameState autoload is unavailable; pause cannot be toggled.")
+		return
+	_set_paused(not _game_state.is_paused)
+
+func _set_paused(value: bool) -> void:
+	if _game_state == null:
+		return
+	_game_state.set_paused(value)
+	pause_panel.visible = value
+	if not value:
+		pause_settings.hide()
 
 func _start_game() -> void:
 	title_screen.hide()
+	$Interface/StatusHud.show()
+	$Interface/ObjectiveHud.show()
 	$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
 
-func _on_start_button_pressed() -> void:
+func _start_new_game() -> void:
+	if _game_state != null:
+		_game_state.reset_to_defaults()
+		if _save_service != null:
+			_save_service.save_game_state(_game_state)
+		if _scene_router != null:
+			_scene_router.change_map(_game_state.map_id, _game_state.spawn_id)
 	_start_game()
+
+func _apply_ui_theme() -> void:
+	for button: Button in $Interface.find_children("*", "Button", true, true):
+		UiTheme.apply_button_style(button)
+	$Interface/JobBoardPanel.add_theme_stylebox_override("panel", UiTheme.panel_style())
+	$Interface/TitleScreen/Settings/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
+	$Interface/PausePanel/Center/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
+	pause_settings.add_theme_stylebox_override("panel", UiTheme.panel_style())
+
+func _on_continue_pressed() -> void:
+	_start_game()
+
+func _on_new_game_pressed() -> void:
+	_start_new_game()
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
 
 func _on_settings_button_pressed() -> void:
 	$Interface/TitleScreen/Menu.hide()
@@ -57,3 +99,19 @@ func _on_settings_button_pressed() -> void:
 func _on_settings_back_pressed() -> void:
 	$Interface/TitleScreen/Settings.hide()
 	$Interface/TitleScreen/Menu.show()
+
+func _on_resume_pressed() -> void:
+	_set_paused(false)
+
+func _on_pause_settings_pressed() -> void:
+	pause_settings.show()
+
+func _on_pause_settings_back_pressed() -> void:
+	pause_settings.hide()
+
+func _on_save_quit_pressed() -> void:
+	if _game_state != null:
+		_game_state.set_paused(false)
+		if _save_service != null:
+			_save_service.save_game_state(_game_state)
+	get_tree().quit()

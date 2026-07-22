@@ -13,9 +13,9 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), Color("1a222b"))
 	draw_texture_rect(TEX_WALL, Rect2(152, 40, 336, 280), true)
 	draw_texture_rect(TEX_FLOOR, Rect2(164, 52, 312, 256), true)
-	# Worn rug between bed and table.
-	draw_rect(Rect2(220, 200, 80, 60), Color("7e4a44"))
-	draw_rect(Rect2(220, 200, 80, 60), Color("633a36"), false, 3.0)
+	# Worn rug at the room's center.
+	draw_rect(Rect2(280, 210, 80, 60), Color("7e4a44"))
+	draw_rect(Rect2(280, 210, 80, 60), Color("633a36"), false, 3.0)
 	# South-wall doorway and entry mat.
 	draw_rect(Rect2(296, 308, 48, 12), Color("2c211a"))
 	draw_rect(Rect2(292, 306, 4, 16), Color("54402c"))

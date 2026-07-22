@@ -3,6 +3,9 @@ extends Node
 const SAVE_VERSION := 1
 const SLOT_PATH := "user://saves/slot_01.json"
 
+func has_save() -> bool:
+	return FileAccess.file_exists(SLOT_PATH)
+
 func save_game_state(game_state: Node) -> bool:
 	if not game_state.has_method("to_save_data"):
 		push_error("Save failed: GameState has no serializable data.")
