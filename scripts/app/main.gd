@@ -20,6 +20,13 @@ func _exit_tree() -> void:
 		save_service.save_game_state(game_state)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("accept_job") and $Interface/JobBoardPanel.visible:
+		var job_state: Variant = get_node_or_null("/root/GameState")
+		if job_state != null:
+			job_state.accept_delivery_job()
+		$Interface/JobBoardPanel.hide()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause"):
 		var game_state: Variant = get_node_or_null("/root/GameState")
 		if game_state == null:
