@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var pause_panel: Control = $Interface/PausePanel
+@onready var title_screen: Control = $Interface/TitleScreen
 
 func _ready() -> void:
 	pause_panel.hide()
@@ -12,6 +13,8 @@ func _ready() -> void:
 	if scene_router != null and game_state != null:
 		scene_router.register_host(self)
 		scene_router.change_map(game_state.map_id, game_state.spawn_id)
+	title_screen.show()
+	$Player.process_mode = Node.PROCESS_MODE_DISABLED
 
 func _exit_tree() -> void:
 	var save_service: Variant = get_node_or_null("/root/SaveService")
@@ -20,6 +23,10 @@ func _exit_tree() -> void:
 		save_service.save_game_state(game_state)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if title_screen.visible and event.is_action_pressed("ui_accept"):
+		_start_game()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("accept_job") and $Interface/JobBoardPanel.visible:
 		var job_state: Variant = get_node_or_null("/root/GameState")
 		if job_state != null:
@@ -35,3 +42,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		game_state.set_paused(not game_state.is_paused)
 		pause_panel.visible = game_state.is_paused
 		get_viewport().set_input_as_handled()
+
+func _start_game() -> void:
+	title_screen.hide()
+	$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
+
+func _on_start_button_pressed() -> void:
+	_start_game()
