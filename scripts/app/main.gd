@@ -49,3 +49,11 @@ func _start_game() -> void:
 
 func _on_start_button_pressed() -> void:
 	_start_game()
+
+func _on_settings_button_pressed() -> void:
+	$Interface/TitleScreen/Menu.hide()
+	$Interface/TitleScreen/Settings.show()
+
+func _on_settings_back_pressed() -> void:
+	$Interface/TitleScreen/Settings.hide()
+	$Interface/TitleScreen/Menu.show()
