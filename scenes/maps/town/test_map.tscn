@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/test_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="2_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(640, 16)
+[sub_resource type="RectangleShape2D" id="door_shape"]
+size = Vector2(48, 38)
+
+[node name="MapRoot" type="Node2D"]
+script = ExtResource("1_map")
+
+[node name="TileLayers" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Interactables" type="Node2D" parent="."]
+[node name="ExitToHome" type="Area2D" parent="Interactables"]
+position = Vector2(80, 180)
+script = ExtResource("2_exit")
+destination_map = &"home"
+destination_spawn = &"bedroom_door"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitToHome"]
+shape = SubResource("door_shape")
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="home_road" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120, 180)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="MapController" type="Node" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="."]
+position = Vector2(320, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BottomWall" type="StaticBody2D" parent="."]
+position = Vector2(320, 344)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(16, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+rotation = 1.5708
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(624, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+rotation = 1.5708

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/player_controller.gd" id="1_controller"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(18, 22)
+
+[node name="Player" type="CharacterBody2D"]
+process_mode = 1
+script = ExtResource("1_controller")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-9, -11, 9, -11, 9, 11, -9, 11)
+color = Color(0.95, 0.73, 0.37, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 0)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+position_smoothing_enabled = false

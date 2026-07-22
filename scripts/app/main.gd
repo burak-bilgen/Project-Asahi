@@ -1,0 +1,30 @@
+extends Node2D
+
+@onready var pause_panel: Control = $Interface/PausePanel
+
+func _ready() -> void:
+	pause_panel.hide()
+	var save_service: Variant = get_node_or_null("/root/SaveService")
+	var game_state: Variant = get_node_or_null("/root/GameState")
+	if save_service != null and game_state != null:
+		save_service.load_game_state(game_state)
+	var scene_router: Variant = get_node_or_null("/root/SceneRouter")
+	if scene_router != null and game_state != null:
+		scene_router.register_host(self)
+		scene_router.change_map(game_state.map_id, game_state.spawn_id)
+
+func _exit_tree() -> void:
+	var save_service: Variant = get_node_or_null("/root/SaveService")
+	var game_state: Variant = get_node_or_null("/root/GameState")
+	if save_service != null and game_state != null:
+		save_service.save_game_state(game_state)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		var game_state: Variant = get_node_or_null("/root/GameState")
+		if game_state == null:
+			push_error("GameState autoload is unavailable; pause cannot be toggled.")
+			return
+		game_state.set_paused(not game_state.is_paused)
+		pause_panel.visible = game_state.is_paused
+		get_viewport().set_input_as_handled()

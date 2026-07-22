@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/home_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="2_exit"]
+[sub_resource type="RectangleShape2D" id="door_shape"]
+size = Vector2(48, 38)
+
+[node name="MapRoot" type="Node2D"]
+script = ExtResource("1_map")
+[node name="TileLayers" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="."]
+[node name="Interactables" type="Node2D" parent="."]
+[node name="ExitToTown" type="Area2D" parent="Interactables"]
+position = Vector2(320, 285)
+script = ExtResource("2_exit")
+destination_map = &"town"
+destination_spawn = &"home_road"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitToTown"]
+shape = SubResource("door_shape")
+[node name="NPCs" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="bedroom_door" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, 250)
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+[node name="MapController" type="Node" parent="."]

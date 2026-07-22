@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/app/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="4_debug"]
+[ext_resource type="Script" path="res://scripts/ui/status_hud.gd" id="5_status"]
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="MapContainer" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(160, 180)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="StatusHud" type="Label" parent="Interface"]
+offset_left = 430.0
+offset_top = 12.0
+offset_right = 632.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.96, 0.91, 0.75, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+script = ExtResource("5_status")
+
+[node name="PausePanel" type="ColorRect" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.08, 0.1, 0.75)
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Interface/PausePanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.91, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+text = "PAUSED\n\nPress Esc to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DebugOverlay" type="CanvasLayer" parent="."]
+layer = 3
+script = ExtResource("4_debug")
+player_path = NodePath("../../Player")
+
+[node name="Panel" type="ColorRect" parent="DebugOverlay"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 68.0
+color = Color(0.02, 0.03, 0.04, 0.72)
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="DebugOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8, 1, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "DEBUG"
