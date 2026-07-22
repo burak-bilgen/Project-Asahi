@@ -23,6 +23,18 @@ destination_map = &"home"
 destination_spawn = &"bedroom_door"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitToHome"]
 shape = SubResource("door_shape")
+[node name="Prompt" type="Label" parent="Interactables/ExitToHome"]
+offset_left = -58.0
+offset_top = 26.0
+offset_right = 58.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Go Home"
+horizontal_alignment = 1
+visible = false
 
 [node name="NPCs" type="Node2D" parent="."]
 
@@ -59,3 +71,6 @@ position = Vector2(624, 180)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
 shape = SubResource("RectangleShape2D_wall")
 rotation = 1.5708
+
+[connection signal="body_entered" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_entered"]
+[connection signal="body_exited" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_exited"]

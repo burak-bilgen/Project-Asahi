@@ -17,9 +17,24 @@ destination_map = &"town"
 destination_spawn = &"home_road"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitToTown"]
 shape = SubResource("door_shape")
+[node name="Prompt" type="Label" parent="Interactables/ExitToTown"]
+offset_left = -58.0
+offset_top = 26.0
+offset_right = 58.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Go to Town"
+horizontal_alignment = 1
+visible = false
 [node name="NPCs" type="Node2D" parent="."]
 [node name="SpawnPoints" type="Node2D" parent="."]
 [node name="bedroom_door" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(320, 250)
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
 [node name="MapController" type="Node" parent="."]
+
+[connection signal="body_entered" from="Interactables/ExitToTown" to="Interactables/ExitToTown" method="_on_body_entered"]
+[connection signal="body_exited" from="Interactables/ExitToTown" to="Interactables/ExitToTown" method="_on_body_exited"]
