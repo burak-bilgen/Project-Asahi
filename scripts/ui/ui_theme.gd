@@ -10,13 +10,12 @@ const CREAM := Color("f5ecd7")
 const GREEN := Color("4f6b4a")
 const GREEN_HOVER := Color("5f7d58")
 const GREEN_PRESS := Color("42583e")
+const PAPER_TEXTURE := preload("res://assets/art/ui/paper_panel.png")
 
-static func panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = PAPER
-	style.border_color = TIMBER
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
+static func panel_style() -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = PAPER_TEXTURE
+	style.set_texture_margin_all(8.0)
 	style.content_margin_left = 10.0
 	style.content_margin_right = 10.0
 	style.content_margin_top = 8.0
@@ -42,3 +41,13 @@ static func _button_box(fill: Color) -> StyleBoxFlat:
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(3)
 	return style
+
+## HUD panels fade out when the player walks underneath them (the map is
+## screen-sized, so panels and play space share the same canvas).
+static func fade_if_covered(control: Control, player: Node2D, delta: float) -> void:
+	if player == null:
+		return
+	var screen_pos: Vector2 = player.get_global_transform_with_canvas().origin
+	var covered := control.get_rect().grow(20.0).has_point(screen_pos)
+	var target := 0.3 if covered else 1.0
+	control.modulate.a = move_toward(control.modulate.a, target, delta * 6.0)

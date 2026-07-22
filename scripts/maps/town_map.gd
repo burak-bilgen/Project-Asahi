@@ -14,11 +14,9 @@ const TEX_WATER := preload("res://assets/art/tiles/water.png")
 const TEX_PLANKS := preload("res://assets/art/tiles/planks.png")
 
 func _draw() -> void:
-	# Upper band: moss and a dark tree line behind the storefronts.
+	# Upper band: moss and a dark backdrop behind the storefronts.
 	draw_texture_rect(TEX_MOSS, Rect2(0, 0, 640, 360), true)
 	draw_rect(Rect2(0, 0, 640, 30), Color("22331f"))
-	for x in [40, 110, 180, 260, 340, 420, 500, 580]:
-		draw_circle(Vector2(x, 26), 16.0, Color("2f4527"))
 	# Sidewalk, then the road spine with center dashes.
 	draw_texture_rect(TEX_PAVEMENT, Rect2(0, 108, 640, 24), true)
 	draw_texture_rect(TEX_ASPHALT, Rect2(0, 132, 640, 64), true)

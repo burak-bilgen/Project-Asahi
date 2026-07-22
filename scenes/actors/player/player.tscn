@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/components/player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/components/player_animator.gd" id="2_animator"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(18, 22)
@@ -9,18 +10,9 @@ size = Vector2(18, 22)
 process_mode = 1
 script = ExtResource("1_controller")
 
-[node name="Body" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-9, -11, 9, -11, 9, 11, -9, 11)
-color = Color(0.29, 0.42, 0.478, 1)
-
-[node name="Head" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-5, -12, -3.5, -15.5, 0, -17, 3.5, -15.5, 5, -12, 3.5, -8.5, 0, -7, -3.5, -8.5)
-color = Color(0.878, 0.71, 0.561, 1)
-
-[node name="FacingMarker" type="Polygon2D" parent="."]
-position = Vector2(0, 8)
-polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
-color = Color(0.161, 0.125, 0.082, 1)
+[node name="Animator" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -3)
+script = ExtResource("2_animator")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_player")

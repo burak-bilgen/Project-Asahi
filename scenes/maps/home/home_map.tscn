@@ -1,10 +1,16 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps/home_map.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
 [ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="3_exit"]
 [ext_resource type="Texture2D" path="res://assets/art/effects/light_gradient.png" id="4_glow"]
 [ext_resource type="Script" path="res://scripts/systems/time/night_light.gd" id="5_nightlight"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/bed.png" id="6_bed"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/table.png" id="7_table"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/stool.png" id="8_stool"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/crates.png" id="9_crates"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/rug.png" id="10_rug"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/mat.png" id="11_mat"]
 
 [sub_resource type="RectangleShape2D" id="bed_shape"]
 size = Vector2(72, 44)
@@ -25,20 +31,23 @@ script = ExtResource("1_map")
 
 [node name="Props" type="Node2D" parent="."]
 
+[node name="Rug" type="Sprite2D" parent="Props"]
+position = Vector2(280, 210)
+texture = ExtResource("10_rug")
+centered = false
+
+[node name="Mat" type="Sprite2D" parent="Props"]
+position = Vector2(300, 288)
+texture = ExtResource("11_mat")
+centered = false
+
 [node name="Bed" type="Node2D" parent="Props"]
 position = Vector2(176, 232)
 
-[node name="Frame" type="Polygon2D" parent="Props/Bed"]
-polygon = PackedVector2Array(0, 0, 72, 0, 72, 44, 0, 44)
-color = Color(0.361, 0.263, 0.18, 1)
-
-[node name="Blanket" type="Polygon2D" parent="Props/Bed"]
-polygon = PackedVector2Array(4, 4, 68, 4, 68, 40, 4, 40)
-color = Color(0.357, 0.49, 0.541, 1)
-
-[node name="Pillow" type="Polygon2D" parent="Props/Bed"]
-polygon = PackedVector2Array(8, 8, 28, 8, 28, 32, 8, 32)
-color = Color(0.902, 0.863, 0.765, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/Bed"]
+texture = ExtResource("6_bed")
+centered = false
+offset = Vector2(-2, -2)
 
 [node name="Solid" type="StaticBody2D" parent="Props/Bed"]
 position = Vector2(36, 22)
@@ -49,13 +58,10 @@ shape = SubResource("bed_shape")
 [node name="StorageCrates" type="Node2D" parent="Props"]
 position = Vector2(418, 58)
 
-[node name="CrateBig" type="Polygon2D" parent="Props/StorageCrates"]
-polygon = PackedVector2Array(0, 16, 48, 16, 48, 44, 0, 44)
-color = Color(0.478, 0.373, 0.239, 1)
-
-[node name="CrateSmall" type="Polygon2D" parent="Props/StorageCrates"]
-polygon = PackedVector2Array(6, -2, 34, -2, 34, 16, 6, 16)
-color = Color(0.541, 0.435, 0.29, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/StorageCrates"]
+texture = ExtResource("9_crates")
+centered = false
+offset = Vector2(-4, -6)
 
 [node name="Solid" type="StaticBody2D" parent="Props/StorageCrates"]
 position = Vector2(24, 19)
@@ -66,17 +72,20 @@ shape = SubResource("crates_shape")
 [node name="DiningTable" type="Node2D" parent="Props"]
 position = Vector2(214, 150)
 
-[node name="Top" type="Polygon2D" parent="Props/DiningTable"]
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 36, 0, 36)
-color = Color(0.42, 0.306, 0.2, 1)
+[node name="Sprite" type="Sprite2D" parent="Props/DiningTable"]
+texture = ExtResource("7_table")
+centered = false
+offset = Vector2(-2, -2)
 
-[node name="StoolA" type="Polygon2D" parent="Props/DiningTable"]
-polygon = PackedVector2Array(18, -16, 32, -16, 32, -2, 18, -2)
-color = Color(0.361, 0.263, 0.18, 1)
+[node name="StoolA" type="Sprite2D" parent="Props/DiningTable"]
+texture = ExtResource("8_stool")
+centered = false
+position = Vector2(18, -16)
 
-[node name="StoolB" type="Polygon2D" parent="Props/DiningTable"]
-polygon = PackedVector2Array(32, 38, 46, 38, 46, 52, 32, 52)
-color = Color(0.361, 0.263, 0.18, 1)
+[node name="StoolB" type="Sprite2D" parent="Props/DiningTable"]
+texture = ExtResource("8_stool")
+centered = false
+position = Vector2(32, 38)
 
 [node name="Solid" type="StaticBody2D" parent="Props/DiningTable"]
 position = Vector2(32, 18)
