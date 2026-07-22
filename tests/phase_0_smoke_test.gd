@@ -16,6 +16,13 @@ func _initialize() -> void:
 	root.add_child(main)
 	await process_frame
 
+	# The title screen holds the player disabled until the game starts.
+	var start_event := InputEventAction.new()
+	start_event.action = &"ui_accept"
+	start_event.pressed = true
+	main._unhandled_input(start_event)
+	_expect(not main.get_node("Interface/TitleScreen").visible, "Title screen dismisses on ui_accept.")
+
 	var player := main.get_node("Player") as CharacterBody2D
 	_expect(player != null, "Player is present in the main scene.")
 	await _verify_movement(player)

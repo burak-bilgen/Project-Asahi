@@ -1,0 +1,267 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/town_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
+[ext_resource type="Script" path="res://scripts/maps/placeholder_building.gd" id="3_building"]
+[ext_resource type="Script" path="res://scripts/maps/map_exit.gd" id="4_exit"]
+[ext_resource type="Script" path="res://scripts/maps/job_board.gd" id="5_board"]
+
+[sub_resource type="RectangleShape2D" id="board_shape"]
+size = Vector2(64, 40)
+
+[sub_resource type="RectangleShape2D" id="exit_home_shape"]
+size = Vector2(44, 26)
+
+[sub_resource type="RectangleShape2D" id="lamp_shape"]
+size = Vector2(6, 8)
+
+[sub_resource type="RectangleShape2D" id="bench_shape"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="sign_shape"]
+size = Vector2(8, 8)
+
+[node name="MapRoot" type="Node2D"]
+script = ExtResource("1_map")
+
+[node name="TileLayers" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="HomeBuilding" type="Node2D" parent="Props"]
+position = Vector2(95, 110)
+script = ExtResource("3_building")
+size = Vector2(110, 76)
+body_color = Color(0.357, 0.49, 0.561, 1)
+roof_color = Color(0.235, 0.29, 0.329, 1)
+
+[node name="GeneralStore" type="Node2D" parent="Props"]
+position = Vector2(230, 110)
+script = ExtResource("3_building")
+size = Vector2(120, 84)
+body_color = Color(0.788, 0.706, 0.537, 1)
+roof_color = Color(0.431, 0.318, 0.22, 1)
+sign_text = "MARKET"
+
+[node name="JobBoardShelter" type="Node2D" parent="Props"]
+position = Vector2(346, 112)
+
+[node name="Roof" type="Polygon2D" parent="Props/JobBoardShelter"]
+polygon = PackedVector2Array(-48, -46, 48, -46, 48, -34, -48, -34)
+color = Color(0.29, 0.227, 0.18, 1)
+
+[node name="PostLeft" type="Polygon2D" parent="Props/JobBoardShelter"]
+polygon = PackedVector2Array(-40, -34, -34, -34, -34, 0, -40, 0)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="PostRight" type="Polygon2D" parent="Props/JobBoardShelter"]
+polygon = PackedVector2Array(34, -34, 40, -34, 40, 0, 34, 0)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="RepairShed" type="Node2D" parent="Props"]
+position = Vector2(466, 110)
+script = ExtResource("3_building")
+size = Vector2(120, 78)
+body_color = Color(0.541, 0.384, 0.282, 1)
+roof_color = Color(0.29, 0.227, 0.18, 1)
+sign_text = "REPAIR"
+
+[node name="HarborOffice" type="Node2D" parent="Props"]
+position = Vector2(583, 110)
+script = ExtResource("3_building")
+size = Vector2(74, 70)
+body_color = Color(0.49, 0.541, 0.486, 1)
+roof_color = Color(0.247, 0.29, 0.267, 1)
+sign_text = "HARBOR"
+
+[node name="LampPostLeft" type="Node2D" parent="Props"]
+position = Vector2(250, 130)
+
+[node name="Pole" type="Polygon2D" parent="Props/LampPostLeft"]
+polygon = PackedVector2Array(-2, -26, 2, -26, 2, 0, -2, 0)
+color = Color(0.18, 0.165, 0.149, 1)
+
+[node name="Head" type="Polygon2D" parent="Props/LampPostLeft"]
+polygon = PackedVector2Array(-5, -28, -3.5, -31.5, 0, -33, 3.5, -31.5, 5, -28, 3.5, -24.5, 0, -23, -3.5, -24.5)
+color = Color(0.91, 0.725, 0.416, 1)
+
+[node name="Solid" type="StaticBody2D" parent="Props/LampPostLeft"]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostLeft/Solid"]
+shape = SubResource("lamp_shape")
+
+[node name="LampPostRight" type="Node2D" parent="Props"]
+position = Vector2(470, 130)
+
+[node name="Pole" type="Polygon2D" parent="Props/LampPostRight"]
+polygon = PackedVector2Array(-2, -26, 2, -26, 2, 0, -2, 0)
+color = Color(0.18, 0.165, 0.149, 1)
+
+[node name="Head" type="Polygon2D" parent="Props/LampPostRight"]
+polygon = PackedVector2Array(-5, -28, -3.5, -31.5, 0, -33, 3.5, -31.5, 5, -28, 3.5, -24.5, 0, -23, -3.5, -24.5)
+color = Color(0.91, 0.725, 0.416, 1)
+
+[node name="Solid" type="StaticBody2D" parent="Props/LampPostRight"]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostRight/Solid"]
+shape = SubResource("lamp_shape")
+
+[node name="LampPostShore" type="Node2D" parent="Props"]
+position = Vector2(390, 208)
+
+[node name="Pole" type="Polygon2D" parent="Props/LampPostShore"]
+polygon = PackedVector2Array(-2, -26, 2, -26, 2, 0, -2, 0)
+color = Color(0.18, 0.165, 0.149, 1)
+
+[node name="Head" type="Polygon2D" parent="Props/LampPostShore"]
+polygon = PackedVector2Array(-5, -28, -3.5, -31.5, 0, -33, 3.5, -31.5, 5, -28, 3.5, -24.5, 0, -23, -3.5, -24.5)
+color = Color(0.91, 0.725, 0.416, 1)
+
+[node name="Solid" type="StaticBody2D" parent="Props/LampPostShore"]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/LampPostShore/Solid"]
+shape = SubResource("lamp_shape")
+
+[node name="Bench" type="Node2D" parent="Props"]
+position = Vector2(150, 258)
+
+[node name="Back" type="Polygon2D" parent="Props/Bench"]
+polygon = PackedVector2Array(-22, -10, 22, -10, 22, -4, -22, -4)
+color = Color(0.431, 0.318, 0.22, 1)
+
+[node name="Seat" type="Polygon2D" parent="Props/Bench"]
+polygon = PackedVector2Array(-22, -4, 22, -4, 22, 6, -22, 6)
+color = Color(0.49, 0.361, 0.243, 1)
+
+[node name="LegLeft" type="Polygon2D" parent="Props/Bench"]
+polygon = PackedVector2Array(-18, 6, -14, 6, -14, 12, -18, 12)
+color = Color(0.29, 0.22, 0.157, 1)
+
+[node name="LegRight" type="Polygon2D" parent="Props/Bench"]
+polygon = PackedVector2Array(14, 6, 18, 6, 18, 12, 14, 12)
+color = Color(0.29, 0.22, 0.157, 1)
+
+[node name="Solid" type="StaticBody2D" parent="Props/Bench"]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Bench/Solid"]
+shape = SubResource("bench_shape")
+
+[node name="RouteSign" type="Node2D" parent="Props"]
+position = Vector2(568, 240)
+
+[node name="Pole" type="Polygon2D" parent="Props/RouteSign"]
+polygon = PackedVector2Array(-2, -30, 2, -30, 2, 0, -2, 0)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="Board" type="Polygon2D" parent="Props/RouteSign"]
+polygon = PackedVector2Array(-24, -44, 24, -44, 24, -30, -24, -30)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="Label" type="Label" parent="Props/RouteSign"]
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.91, 0.867, 0.753, 1)
+theme_override_font_sizes/font_size = 9
+text = "DOCK"
+horizontal_alignment = 1
+
+[node name="Arrow" type="Polygon2D" parent="Props/RouteSign"]
+polygon = PackedVector2Array(26, -40, 26, -34, 32, -37)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="Solid" type="StaticBody2D" parent="Props/RouteSign"]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/RouteSign/Solid"]
+shape = SubResource("sign_shape")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="JobBoard" type="Area2D" parent="Interactables"]
+position = Vector2(346, 96)
+script = ExtResource("5_board")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/JobBoard"]
+shape = SubResource("board_shape")
+
+[node name="BoardFace" type="Polygon2D" parent="Interactables/JobBoard"]
+polygon = PackedVector2Array(-30, -18, 30, -18, 30, 18, -30, 18)
+color = Color(0.329, 0.251, 0.173, 1)
+
+[node name="PaperFace" type="Polygon2D" parent="Interactables/JobBoard"]
+polygon = PackedVector2Array(-24, -12, 24, -12, 24, 14, -24, 14)
+color = Color(0.851, 0.796, 0.651, 1)
+
+[node name="Label" type="Label" parent="Interactables/JobBoard"]
+offset_left = -24.0
+offset_top = -10.0
+offset_right = 24.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0.263, 0.208, 0.157, 1)
+theme_override_font_sizes/font_size = 9
+text = "JOB BOARD"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Interactables/JobBoard"]
+offset_left = -60.0
+offset_top = 26.0
+offset_right = 60.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Check jobs"
+horizontal_alignment = 1
+visible = false
+
+[node name="ExitToHome" type="Area2D" parent="Interactables"]
+position = Vector2(95, 116)
+script = ExtResource("4_exit")
+destination_map = &"home"
+destination_spawn = &"bedroom_door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ExitToHome"]
+shape = SubResource("exit_home_shape")
+
+[node name="Prompt" type="Label" parent="Interactables/ExitToHome"]
+offset_left = -58.0
+offset_top = 20.0
+offset_right = 58.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Go Home"
+horizontal_alignment = 1
+visible = false
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="home_road" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(95, 140)
+
+[node name="pier" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(354, 292)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="MapController" type="Node" parent="."]
+
+[node name="MapBounds" type="StaticBody2D" parent="."]
+script = ExtResource("2_bounds")
+walkable_rect = Rect2(16, 112, 608, 192)
+
+[connection signal="body_entered" from="Interactables/JobBoard" to="Interactables/JobBoard" method="_on_body_entered"]
+[connection signal="body_exited" from="Interactables/JobBoard" to="Interactables/JobBoard" method="_on_body_exited"]
+[connection signal="body_entered" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_entered"]
+[connection signal="body_exited" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_exited"]

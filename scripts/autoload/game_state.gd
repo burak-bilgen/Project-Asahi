@@ -35,7 +35,10 @@ func accept_delivery_job() -> void:
 	if active_job_id != &"":
 		return
 	active_job_id = &"harbor_supply_delivery"
-	EventBus.job_accepted.emit(active_job_id)
+	# Defensive lookup keeps this script loadable without autoloads (tests).
+	var event_bus: Variant = get_node_or_null("/root/EventBus")
+	if event_bus != null:
+		event_bus.job_accepted.emit(active_job_id)
 
 func get_objective_text() -> String:
 	if active_job_id == &"harbor_supply_delivery":
