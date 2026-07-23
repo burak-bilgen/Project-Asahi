@@ -115,6 +115,14 @@ def light_gradient() -> Image.Image:
     return image
 
 
+def rain_streak() -> Image.Image:
+    image = Image.new("RGBA", (2, 10), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.line([(0, 0), (0, 9)], fill=(190, 210, 230, 140))
+    draw.line([(1, 2), (1, 9)], fill=(190, 210, 230, 90))
+    return image
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tiles = {
@@ -135,7 +143,9 @@ def main() -> None:
     effects_dir = OUT_DIR.parent / "effects"
     effects_dir.mkdir(parents=True, exist_ok=True)
     light_gradient().save(effects_dir / "light_gradient.png")
+    rain_streak().save(effects_dir / "rain_streak.png")
     print("wrote light_gradient.png (effects)")
+    print("wrote rain_streak.png (effects)")
 
 
 if __name__ == "__main__":

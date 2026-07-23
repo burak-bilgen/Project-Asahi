@@ -1,13 +1,24 @@
 class_name PlayerAnimator
 extends AnimatedSprite2D
 
-## Builds the player's walk animations from the generated sheet and follows
+## Builds walk animations from a generated character sheet and follows
 ## movement state. Rows: down, up, left; right is the flipped left row.
 const SHEET := preload("res://assets/art/characters/player_sheet.png")
 const CELL := Vector2(20, 28)
 const ROWS: Array[StringName] = [&"down", &"up", &"left"]
 
+## NPCs reuse the same builder with their own palette-swapped sheet.
+@export var sheet: Texture2D:
+	set(value):
+		sheet = value
+		if is_node_ready():
+			_build()
+
 func _ready() -> void:
+	_build()
+
+func _build() -> void:
+	var source: Texture2D = sheet if sheet != null else SHEET
 	var frames := SpriteFrames.new()
 	for row_index in ROWS.size():
 		var anim := ROWS[row_index]
@@ -16,7 +27,7 @@ func _ready() -> void:
 		frames.set_animation_speed(anim, 6.0)
 		for col in 3:
 			var region := AtlasTexture.new()
-			region.atlas = SHEET
+			region.atlas = source
 			region.region = Rect2(col * CELL.x, row_index * CELL.y, CELL.x, CELL.y)
 			frames.add_frame(anim, region)
 	sprite_frames = frames

@@ -25,4 +25,5 @@ description = "The harbor office is short on stock again. Carry a crate of suppl
 reward_money = 25
 reward_reputation = 1
 min_reputation = 0
+always_available = true
 objectives = [SubResource("obj_collect"), SubResource("obj_deliver")]

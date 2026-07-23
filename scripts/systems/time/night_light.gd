@@ -9,7 +9,11 @@ func _process(_delta: float) -> void:
 	var game_state: Variant = get_node_or_null("/root/GameState")
 	if game_state == null:
 		return
-	energy = glow_energy * _night_factor(game_state.time_minutes)
+	# Rainy days are dim enough to deserve the lamps early.
+	var factor := _night_factor(game_state.time_minutes)
+	if game_state.weather_id == &"rain":
+		factor = maxf(factor, 0.45)
+	energy = glow_energy * factor
 
 func _night_factor(minutes: int) -> float:
 	if minutes >= 480 and minutes <= 990:

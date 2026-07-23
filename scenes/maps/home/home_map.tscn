@@ -15,6 +15,9 @@
 [ext_resource type="Script" path="res://scripts/maps/upgrade_spot.gd" id="13_spot"]
 [ext_resource type="Script" path="res://scripts/components/upgrade_visual.gd" id="14_upvisual"]
 [ext_resource type="Texture2D" path="res://assets/art/props/furniture/workbench.png" id="15_workbench"]
+[ext_resource type="Script" path="res://scripts/maps/sleep_spot.gd" id="16_sleep"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/heater.png" id="17_heater"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/kitchen.png" id="18_kitchen"]
 
 [sub_resource type="RectangleShape2D" id="bed_shape"]
 size = Vector2(72, 44)
@@ -33,6 +36,15 @@ size = Vector2(80, 76)
 
 [sub_resource type="RectangleShape2D" id="workbench_shape"]
 size = Vector2(72, 40)
+
+[sub_resource type="RectangleShape2D" id="sleep_shape"]
+size = Vector2(78, 44)
+
+[sub_resource type="RectangleShape2D" id="heater_shape"]
+size = Vector2(20, 32)
+
+[sub_resource type="RectangleShape2D" id="kitchen_shape"]
+size = Vector2(68, 44)
 
 [node name="MapRoot" type="Node2D"]
 script = ExtResource("1_map")
@@ -108,6 +120,50 @@ position = Vector2(384, 220)
 script = ExtResource("12_zone")
 upgrade_id = &"workbench"
 
+[node name="HeaterZone" type="Node2D" parent="Props"]
+position = Vector2(176, 60)
+script = ExtResource("12_zone")
+zone_rect = Rect2(0, 0, 64, 68)
+upgrade_id = &"heater"
+
+[node name="KitchenZone" type="Node2D" parent="Props"]
+position = Vector2(288, 58)
+script = ExtResource("12_zone")
+zone_rect = Rect2(0, 0, 84, 68)
+upgrade_id = &"kitchen_corner"
+
+[node name="Heater" type="Node2D" parent="Props"]
+position = Vector2(192, 66)
+visible = false
+script = ExtResource("14_upvisual")
+upgrade_id = &"heater"
+
+[node name="Sprite" type="Sprite2D" parent="Props/Heater"]
+texture = ExtResource("17_heater")
+centered = false
+
+[node name="Solid" type="StaticBody2D" parent="Props/Heater"]
+position = Vector2(14, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Heater/Solid"]
+shape = SubResource("heater_shape")
+
+[node name="Kitchen" type="Node2D" parent="Props"]
+position = Vector2(292, 62)
+visible = false
+script = ExtResource("14_upvisual")
+upgrade_id = &"kitchen_corner"
+
+[node name="Sprite" type="Sprite2D" parent="Props/Kitchen"]
+texture = ExtResource("18_kitchen")
+centered = false
+
+[node name="Solid" type="StaticBody2D" parent="Props/Kitchen"]
+position = Vector2(36, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Kitchen/Solid"]
+shape = SubResource("kitchen_shape")
+
 [node name="Workbench" type="Node2D" parent="Props"]
 position = Vector2(388, 222)
 visible = false
@@ -133,6 +189,27 @@ script = ExtResource("5_nightlight")
 glow_energy = 0.55
 
 [node name="Interactables" type="Node2D" parent="."]
+
+[node name="SleepSpot" type="Area2D" parent="Interactables"]
+position = Vector2(218, 254)
+script = ExtResource("16_sleep")
+prompt_text = "[E] Sleep"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/SleepSpot"]
+shape = SubResource("sleep_shape")
+
+[node name="Prompt" type="Label" parent="Interactables/SleepSpot"]
+offset_left = -50.0
+offset_top = -36.0
+offset_right = 50.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Sleep"
+horizontal_alignment = 1
+visible = false
 
 [node name="UpgradeSpot" type="Area2D" parent="Interactables"]
 position = Vector2(424, 258)

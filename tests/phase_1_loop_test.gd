@@ -22,10 +22,11 @@ func _initialize() -> void:
 	await process_frame
 
 	# Accept flow.
-	_expect(job_system.get_available_jobs().size() == 1, "One job is posted on day one.")
+	_expect(job_system.get_available_jobs().size() == 2, "Two eligible jobs are posted on day one.")
+	_expect(job_system.get_available_jobs().all(func(job: JobDefinition) -> bool: return job.min_reputation == 0), "Reputation-gated job stays hidden at zero reputation.")
 	_expect(job_system.accept_job(&"harbor_supply_delivery"), "Job accepts.")
 	_expect(not job_system.accept_job(&"harbor_supply_delivery"), "Second accept is refused.")
-	_expect(job_system.get_available_jobs().is_empty(), "Active job leaves the board.")
+	_expect(job_system.get_available_jobs().all(func(job: JobDefinition) -> bool: return job.id != &"harbor_supply_delivery"), "Active job leaves the board.")
 	_expect(job_system.get_objective_text().contains("Pick up"), "First objective asks for pickup.")
 
 	# Collect objective advances through the map-side point.
@@ -43,6 +44,7 @@ func _initialize() -> void:
 	_expect(game_state.active_job_id == &"", "Job completes and clears.")
 	_expect(game_state.money == 70, "Reward pays out ($45 + $25).")
 	_expect(game_state.reputation == 1, "Reputation grows.")
+	_expect(job_system.get_available_jobs().any(func(job: JobDefinition) -> bool: return job.id == &"dock_light_repair"), "Reputation 1 unlocks the repair job.")
 	_expect(not job_system.is_carrying(), "Parcel is handed over.")
 
 	# Cancel flow.
@@ -64,7 +66,7 @@ func _initialize() -> void:
 	_expect(game_state.job_objective_index == 0, "Objective index survives save/load.")
 
 	# Upgrade purchase flow (loaded state: money $70, job active).
-	_expect(upgrade_system.get_definitions().size() == 1, "One upgrade is defined.")
+	_expect(upgrade_system.get_definitions().size() == 3, "Three upgrades are defined.")
 	_expect(upgrade_system.can_purchase(&"workbench"), "Workbench is affordable after one job.")
 	_expect(upgrade_system.purchase(&"workbench"), "Purchase succeeds.")
 	_expect(game_state.money == 40, "Cost is deducted ($70 - $30).")
@@ -74,6 +76,27 @@ func _initialize() -> void:
 	game_state.purchased_upgrades.clear()
 	_expect(save_service.load_game_state(game_state), "Load with upgrade succeeds.")
 	_expect(game_state.purchased_upgrades.has(&"workbench"), "Upgrade survives save/load.")
+
+	# Material-gated upgrade.
+	game_state.money = 50
+	_expect(not upgrade_system.can_purchase(&"heater"), "Stove needs wood first.")
+	game_state.materials[&"wood"] = 2
+	_expect(upgrade_system.purchase(&"heater"), "Stove purchase succeeds.")
+	_expect(game_state.materials[&"wood"] == 1, "Wood is spent.")
+	_expect(game_state.money == 5, "Money is spent.")
+
+	# Day closure: rollover advances day, resets time, re-rolls weather, saves.
+	var time_system := _get_or_add("res://scripts/systems/time/time_system.gd", &"TimeSystem")
+	var day_before: int = game_state.day
+	game_state.money = 12
+	time_system.rollover()
+	_expect(game_state.day == day_before + 1, "Rollover advances the day.")
+	_expect(game_state.time_minutes == game_state.START_TIME_MINUTES, "Rollover resets the clock.")
+	_expect([&"clear", &"cloudy", &"rain"].has(game_state.weather_id), "Rollover picks a known weather.")
+	_expect(game_state.map_id == &"home" and game_state.spawn_id == &"bedside", "Rollover returns home to the bedside.")
+	_expect(save_service.load_game_state(game_state), "Save written by rollover loads.")
+	_expect(game_state.day == day_before + 1, "Day survives save/load.")
+	_expect(game_state.money == 12, "Money survives the night.")
 	quit()
 
 func _get_or_add(script_path: String, node_name: StringName) -> Node:

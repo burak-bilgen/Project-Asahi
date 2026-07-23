@@ -23,6 +23,7 @@ SaveService="*res://scripts/autoload/save_service.gd"
 SceneRouter="*res://scripts/autoload/scene_router.gd"
 JobSystem="*res://scripts/systems/jobs/job_system.gd"
 UpgradeSystem="*res://scripts/systems/progression/upgrade_system.gd"
+TimeSystem="*res://scripts/systems/time/time_system.gd"
 
 [display]
 

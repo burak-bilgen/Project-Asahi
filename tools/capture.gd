@@ -18,7 +18,11 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 
 	await _capture("title")
-	_press_start()
+	# New-game path shows the onboarding card first.
+	_main._start_new_game()
+	await _settle(4)
+	await _capture("intro")
+	_main._on_intro_closed()
 	# Deterministic capture state regardless of any save file.
 	var job_system := _get_or_add("res://scripts/systems/jobs/job_system.gd", &"JobSystem")
 	_state.reset_to_defaults()
@@ -42,6 +46,13 @@ func _initialize() -> void:
 	job_system.accept_job(&"harbor_supply_delivery")
 	await _settle(8)
 	await _capture("town_job_active")
+	# Rainy midday with townspeople about.
+	job_system.cancel_job()
+	_state.weather_id = &"rain"
+	_state.time_minutes = 750
+	await _settle(30)
+	await _capture("town_rain")
+	_state.weather_id = &"clear"
 	_state.time_minutes = 1110
 	await _settle()
 	await _capture("town_sunset")

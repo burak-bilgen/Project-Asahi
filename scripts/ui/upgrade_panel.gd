@@ -33,7 +33,10 @@ func _refresh() -> void:
 func _build_row(upgrade_system: Variant, definition: UpgradeDefinition) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	var text := _make_label("%s · $%d\n%s" % [definition.title, definition.cost_money, definition.description], 11)
+	var cost_text := "$%d" % definition.cost_money
+	for key: Variant in definition.cost_materials:
+		cost_text += " · %s ×%d" % [String(key).capitalize(), int(definition.cost_materials[key])]
+	var text := _make_label("%s · %s\n%s" % [definition.title, cost_text, definition.description], 11)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)

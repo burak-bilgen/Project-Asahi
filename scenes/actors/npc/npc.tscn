@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc/npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/components/player_animator.gd" id="2_animator"]
+[ext_resource type="Script" path="res://scripts/systems/npc/npc_talk.gd" id="3_talk"]
+
+[sub_resource type="RectangleShape2D" id="npc_shape"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="talk_shape"]
+size = Vector2(28, 26)
+
+[node name="NPC" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_npc")
+
+[node name="Animator" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -3)
+script = ExtResource("2_animator")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("npc_shape")
+
+[node name="TalkArea" type="Area2D" parent="."]
+position = Vector2(0, -8)
+script = ExtResource("3_talk")
+prompt_text = "[E] Talk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TalkArea"]
+shape = SubResource("talk_shape")
+
+[node name="Prompt" type="Label" parent="TalkArea"]
+offset_left = -40.0
+offset_top = -44.0
+offset_right = 40.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "[E] Talk"
+horizontal_alignment = 1
+visible = false
+
+[node name="Bubble" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -62.0
+offset_right = 80.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+visible = false

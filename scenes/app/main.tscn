@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/app/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/actors/player/player.tscn" id="3_player"]
@@ -8,6 +8,18 @@
 [ext_resource type="Script" path="res://scripts/systems/time/day_lighting.gd" id="7_daylight"]
 [ext_resource type="Script" path="res://scripts/ui/job_board_panel.gd" id="8_jobpanel"]
 [ext_resource type="Script" path="res://scripts/ui/upgrade_panel.gd" id="9_upgradepanel"]
+[ext_resource type="Script" path="res://scripts/ui/intro_panel.gd" id="10_intropanel"]
+[ext_resource type="Texture2D" path="res://assets/art/effects/rain_streak.png" id="11_rain"]
+[ext_resource type="Script" path="res://scripts/systems/time/rain_overlay.gd" id="12_rainscript"]
+
+[sub_resource type="ParticleProcessMaterial" id="rain_material"]
+direction = Vector3(0.12, 1, 0)
+spread = 6.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 380.0
+initial_velocity_max = 460.0
+emission_shape = 3
+emission_box_extents = Vector3(330, 4, 1)
 
 [node name="Main" type="Node2D"]
 process_mode = 3
@@ -20,6 +32,14 @@ position = Vector2(160, 180)
 
 [node name="DayLighting" type="CanvasModulate" parent="."]
 script = ExtResource("7_daylight")
+
+[node name="RainOverlay" type="GPUParticles2D" parent="."]
+position = Vector2(320, 10)
+amount = 170
+lifetime = 0.9
+process_material = SubResource("rain_material")
+texture = ExtResource("11_rain")
+script = ExtResource("12_rainscript")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 layer = 2
@@ -166,6 +186,14 @@ offset_right = 630.0
 offset_bottom = 320.0
 visible = false
 script = ExtResource("9_upgradepanel")
+
+[node name="IntroPanel" type="Panel" parent="Interface"]
+offset_left = 90.0
+offset_top = 60.0
+offset_right = 550.0
+offset_bottom = 300.0
+visible = false
+script = ExtResource("10_intropanel")
 
 [node name="PausePanel" type="Control" parent="Interface"]
 anchors_preset = 15

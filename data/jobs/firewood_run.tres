@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="JobDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/job_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://scripts/resources/job_objective_definition.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="obj_collect"]
+script = ExtResource("2_objective")
+type = &"collect"
+map_id = &"town"
+target_id = &"woodpile"
+text = "Gather split logs behind the repair shed"
+
+[sub_resource type="Resource" id="obj_deliver"]
+script = ExtResource("2_objective")
+type = &"deliver"
+map_id = &"town"
+target_id = &"store_dropoff"
+text = "Stack the firewood by the general store"
+
+[resource]
+script = ExtResource("1_definition")
+id = &"firewood_run"
+title = "Firewood for the Store"
+description = "Merta's stove wood is running low. Split logs are stacked behind the repair shed — carry a load to the store and keep a bundle for yourself."
+reward_money = 18
+reward_reputation = 1
+reward_materials = {
+&"wood": 2
+}
+min_reputation = 0
+always_available = false
+objectives = [SubResource("obj_collect"), SubResource("obj_deliver")]

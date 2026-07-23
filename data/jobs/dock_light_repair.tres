@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="JobDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/job_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://scripts/resources/job_objective_definition.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="obj_collect"]
+script = ExtResource("2_objective")
+type = &"collect"
+map_id = &"town"
+target_id = &"part_crate"
+text = "Take the spare fuse from the harbor office"
+
+[sub_resource type="Resource" id="obj_repair"]
+script = ExtResource("2_objective")
+type = &"repair"
+map_id = &"town"
+target_id = &"shore_lamp"
+text = "Replace the fuse in the shore lamp"
+
+[resource]
+script = ExtResource("1_definition")
+id = &"dock_light_repair"
+title = "A Dark Shore Lamp"
+description = "The lamp by the pier path blew a fuse and the evening crowd keeps tripping. The harbor office keeps spares for folks they trust."
+reward_money = 30
+reward_reputation = 1
+reward_materials = {}
+min_reputation = 1
+always_available = false
+objectives = [SubResource("obj_collect"), SubResource("obj_repair")]

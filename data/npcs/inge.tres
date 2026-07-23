@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/resources/npc_schedule_block.gd" id="2_block"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/npc_inge.png" id="3_sheet"]
+
+[sub_resource type="Resource" id="morning"]
+script = ExtResource("2_block")
+start_minute = 540
+end_minute = 840
+map_id = &"town"
+point_id = &"bench_point"
+
+[sub_resource type="Resource" id="midday"]
+script = ExtResource("2_block")
+start_minute = 840
+end_minute = 1080
+map_id = &"town"
+point_id = &"board_point"
+
+[sub_resource type="Resource" id="night"]
+script = ExtResource("2_block")
+start_minute = 1080
+end_minute = 540
+map_id = &"home"
+point_id = &""
+
+[resource]
+script = ExtResource("1_data")
+id = &"inge"
+display_name = "Inge"
+sheet = ExtResource("3_sheet")
+lines = ["Sit a while. The water is good company.", "I knew you'd like the bench best.", "The lamps still get lit, thanks to folk like you."]
+schedule = [SubResource("morning"), SubResource("midday"), SubResource("night")]

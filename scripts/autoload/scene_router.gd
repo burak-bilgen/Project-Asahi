@@ -6,9 +6,29 @@ const MAP_SCENES := {
 }
 
 var _host: Node2D
+var _fader: ColorRect
+
+func _ready() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 4
+	add_child(layer)
+	_fader = ColorRect.new()
+	_fader.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fader.color = Color(0, 0, 0, 0)
+	_fader.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fader)
 
 func register_host(host: Node2D) -> void:
 	_host = host
+
+func fade_out_in(action: Callable) -> void:
+	if _fader == null:
+		action.call()
+		return
+	var tween := create_tween()
+	tween.tween_property(_fader, "color:a", 1.0, 0.25)
+	tween.tween_callback(action)
+	tween.tween_property(_fader, "color:a", 0.0, 0.35)
 
 func change_map(map_id: StringName, spawn_id: StringName) -> bool:
 	if _host == null or not MAP_SCENES.has(map_id):

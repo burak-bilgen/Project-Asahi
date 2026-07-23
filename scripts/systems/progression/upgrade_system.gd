@@ -25,7 +25,12 @@ func can_purchase(upgrade_id: StringName) -> bool:
 	var definition := get_definition(upgrade_id)
 	if game_state == null or definition == null or is_purchased(upgrade_id):
 		return false
-	return game_state.money >= definition.cost_money
+	if game_state.money < definition.cost_money:
+		return false
+	for key: Variant in definition.cost_materials:
+		if int(game_state.materials.get(StringName(key), 0)) < int(definition.cost_materials[key]):
+			return false
+	return true
 
 func purchase(upgrade_id: StringName) -> bool:
 	if not can_purchase(upgrade_id):
@@ -33,6 +38,9 @@ func purchase(upgrade_id: StringName) -> bool:
 	var game_state := _state()
 	var definition := get_definition(upgrade_id)
 	game_state.money -= definition.cost_money
+	for key: Variant in definition.cost_materials:
+		var material := StringName(key)
+		game_state.materials[material] = int(game_state.materials.get(material, 0)) - int(definition.cost_materials[key])
 	game_state.purchased_upgrades.append(upgrade_id)
 	var event_bus := _bus()
 	if event_bus != null:

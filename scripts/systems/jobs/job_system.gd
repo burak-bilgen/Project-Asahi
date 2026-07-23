@@ -7,14 +7,30 @@ var _definitions: Dictionary = {}
 func _ready() -> void:
 	_load_definitions()
 
+const MAX_DAILY_JOBS := 3
+
 func get_available_jobs() -> Array[JobDefinition]:
-	var result: Array[JobDefinition] = []
+	var reliable: Array[JobDefinition] = []
+	var rotating: Array[JobDefinition] = []
 	var game_state := _state()
 	for definition: JobDefinition in _definitions.values():
 		if game_state != null and definition.id == game_state.active_job_id:
 			continue
 		if game_state != null and definition.min_reputation > game_state.reputation:
 			continue
+		if definition.always_available:
+			reliable.append(definition)
+		else:
+			rotating.append(definition)
+	# The daily rotation is deterministic per day, so reloads don't reshuffle.
+	var day: int = game_state.day if game_state != null else 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = day * 7919
+	_shuffle_seeded(rotating, rng)
+	var result := reliable
+	for definition in rotating:
+		if result.size() >= MAX_DAILY_JOBS:
+			break
 		result.append(definition)
 	return result
 
@@ -93,6 +109,9 @@ func _complete_job(definition: JobDefinition) -> void:
 	var game_state := _state()
 	game_state.money += definition.reward_money
 	game_state.reputation += definition.reward_reputation
+	for key: Variant in definition.reward_materials:
+		var material := StringName(key)
+		game_state.materials[material] = int(game_state.materials.get(material, 0)) + int(definition.reward_materials[key])
 	var job_id: StringName = game_state.active_job_id
 	game_state.active_job_id = &""
 	game_state.job_objective_index = 0
@@ -100,6 +119,13 @@ func _complete_job(definition: JobDefinition) -> void:
 	if event_bus != null:
 		event_bus.money_changed.emit(game_state.money, definition.reward_money)
 		event_bus.job_completed.emit(job_id)
+
+func _shuffle_seeded(array: Array[JobDefinition], rng: RandomNumberGenerator) -> void:
+	for index in range(array.size() - 1, 0, -1):
+		var swap := rng.randi_range(0, index)
+		var temp := array[index]
+		array[index] = array[swap]
+		array[swap] = temp
 
 func _load_definitions() -> void:
 	var directory := DirAccess.open("res://data/jobs")

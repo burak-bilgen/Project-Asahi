@@ -9,6 +9,13 @@
 [ext_resource type="Script" path="res://scripts/components/objective_point.gd" id="20_objpoint"]
 [ext_resource type="Texture2D" path="res://assets/art/props/town/parcel.png" id="21_parcel"]
 [ext_resource type="Texture2D" path="res://assets/art/props/town/marker_flag.png" id="22_flag"]
+[ext_resource type="Texture2D" path="res://assets/art/props/town/woodpile.png" id="23_woodpile"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npc/npc.tscn" id="24_npc"]
+[ext_resource type="Resource" path="res://data/npcs/merta.tres" id="25_merta"]
+[ext_resource type="Resource" path="res://data/npcs/otto.tres" id="26_otto"]
+[ext_resource type="Resource" path="res://data/npcs/rafe.tres" id="27_rafe"]
+[ext_resource type="Resource" path="res://data/npcs/inge.tres" id="28_inge"]
+[ext_resource type="Resource" path="res://data/npcs/pippa.tres" id="29_pippa"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/player_cabin.png" id="8_cabin"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/general_store.png" id="9_store"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/repair_shed.png" id="10_shed"]
@@ -351,7 +358,159 @@ text = "[E] Deliver supplies"
 horizontal_alignment = 1
 visible = false
 
+[node name="WoodPile" type="Area2D" parent="Interactables"]
+position = Vector2(524, 118)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Gather logs"
+target_id = &"woodpile"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/WoodPile"]
+shape = SubResource("parcel_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/WoodPile"]
+texture = ExtResource("23_woodpile")
+centered = false
+offset = Vector2(-14, -14)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/WoodPile"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Gather logs"
+horizontal_alignment = 1
+visible = false
+
+[node name="StoreDropoff" type="Area2D" parent="Interactables"]
+position = Vector2(176, 116)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Stack firewood"
+target_id = &"store_dropoff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/StoreDropoff"]
+shape = SubResource("dropoff_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/StoreDropoff"]
+position = Vector2(-14, 4)
+texture = ExtResource("22_flag")
+centered = false
+offset = Vector2(-7, -22)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/StoreDropoff"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Stack firewood"
+horizontal_alignment = 1
+visible = false
+
+[node name="PartCrate" type="Area2D" parent="Interactables"]
+position = Vector2(549, 114)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Take spare fuse"
+target_id = &"part_crate"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PartCrate"]
+shape = SubResource("parcel_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/PartCrate"]
+texture = ExtResource("21_parcel")
+centered = false
+offset = Vector2(-8, -14)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/PartCrate"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Take spare fuse"
+horizontal_alignment = 1
+visible = false
+
+[node name="ShoreLampRepair" type="Area2D" parent="Interactables"]
+position = Vector2(390, 196)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Replace fuse"
+target_id = &"shore_lamp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ShoreLampRepair"]
+shape = SubResource("dropoff_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/ShoreLampRepair"]
+position = Vector2(12, 0)
+texture = ExtResource("22_flag")
+centered = false
+offset = Vector2(-7, -22)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/ShoreLampRepair"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Replace fuse"
+horizontal_alignment = 1
+visible = false
+
 [node name="NPCs" type="Node2D" parent="."]
+
+[node name="Points" type="Node2D" parent="NPCs"]
+
+[node name="store_door" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(230, 120)
+
+[node name="board_point" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(366, 126)
+
+[node name="bench_point" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(168, 272)
+
+[node name="pier_point" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(354, 286)
+
+[node name="harbor_door" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(570, 120)
+
+[node name="shed_door" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(466, 120)
+
+[node name="shore_point" type="Marker2D" parent="NPCs/Points"]
+position = Vector2(470, 268)
+
+[node name="Merta" parent="NPCs" instance=ExtResource("24_npc")]
+data = ExtResource("25_merta")
+
+[node name="Otto" parent="NPCs" instance=ExtResource("24_npc")]
+data = ExtResource("26_otto")
+
+[node name="Rafe" parent="NPCs" instance=ExtResource("24_npc")]
+data = ExtResource("27_rafe")
+
+[node name="Inge" parent="NPCs" instance=ExtResource("24_npc")]
+data = ExtResource("28_inge")
+
+[node name="Pippa" parent="NPCs" instance=ExtResource("24_npc")]
+data = ExtResource("29_pippa")
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 

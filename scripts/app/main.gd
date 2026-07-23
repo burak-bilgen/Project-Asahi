@@ -6,6 +6,7 @@ extends Node2D
 @onready var continue_button: Button = $Interface/TitleScreen/Menu/ContinueButton
 @onready var job_panel: Control = $Interface/JobBoardPanel
 @onready var upgrade_panel: Control = $Interface/UpgradePanel
+@onready var intro_panel: Control = $Interface/IntroPanel
 @onready var _save_service: Variant = get_node_or_null("/root/SaveService")
 @onready var _game_state: Variant = get_node_or_null("/root/GameState")
 @onready var _scene_router: Variant = get_node_or_null("/root/SceneRouter")
@@ -26,6 +27,7 @@ func _ready() -> void:
 		_event_bus.upgrade_shop_opened.connect(_on_upgrade_shop_opened)
 	job_panel.closed.connect(_on_job_panel_closed)
 	upgrade_panel.closed.connect(_on_upgrade_panel_closed)
+	intro_panel.closed.connect(_on_intro_closed)
 	title_screen.show()
 	$Interface/StatusHud.hide()
 	$Interface/ObjectiveHud.hide()
@@ -80,6 +82,11 @@ func _start_new_game() -> void:
 			_save_service.save_game_state(_game_state)
 		if _scene_router != null:
 			_scene_router.change_map(_game_state.map_id, _game_state.spawn_id)
+	title_screen.hide()
+	intro_panel.show()
+
+func _on_intro_closed() -> void:
+	intro_panel.hide()
 	_start_game()
 
 func _apply_ui_theme() -> void:

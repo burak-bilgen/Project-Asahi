@@ -328,6 +328,19 @@ def marker_flag(rng: random.Random) -> Image.Image:
     return img
 
 
+def woodpile(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (28, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    bark, cut = (0x6E, 0x51, 0x38), (0xC9, 0xB4, 0x89)
+    rows = [(8, 10, 5), (10, 6, 4)]
+    for x0, y0, count in rows:
+        for i in range(count):
+            x = x0 + i * 4
+            d.ellipse([x, y0, x + 3, y0 + 3], fill=bark)
+            d.point((x + 1, y0 + 1), fill=cut)
+    return img
+
+
 # ---------------------------------------------------------------------------
 # Home furniture.
 # ---------------------------------------------------------------------------
@@ -405,6 +418,38 @@ def mat_sprite(rng: random.Random) -> Image.Image:
     return img
 
 
+def heater_sprite(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (28, 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    iron, dark, glow = (0x4A, 0x4A, 0x4E), (0x36, 0x36, 0x3A), (0xE8, 0xA5, 0x4B)
+    rect(d, 10, 0, 14, 10, dark)          # pipe
+    rect(d, 4, 10, 24, 38, iron)          # body
+    rect(d, 4, 10, 24, 13, shade(iron, 1.2))
+    rect(d, 8, 18, 20, 30, dark)          # fire door
+    rect(d, 10, 21, 18, 27, glow)         # embers
+    rect(d, 11, 22, 14, 26, shade(glow, 1.2))
+    rect(d, 6, 36, 10, 40, dark)          # feet
+    rect(d, 18, 36, 22, 40, dark)
+    return img
+
+
+def kitchen_sprite(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (72, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    wood, dark, steel = (0x7A, 0x5F, 0x3D), (0x54, 0x40, 0x2C), (0x8A, 0x8D, 0x86)
+    rect(d, 2, 12, 70, 46, wood)          # counter body
+    rect(d, 2, 8, 70, 14, shade(wood, 1.2))   # counter top
+    for x in (18, 34, 50):                # cupboard doors
+        rect(d, x - 6, 18, x + 6, 42, shade(wood, 0.9))
+        d.point((x + 3, 29), fill=dark)
+    rect(d, 8, 2, 14, 8, steel)           # kettle body
+    rect(d, 10, 0, 12, 3, shade(steel, 0.8))
+    d.line([(14, 4), (18, 6)], fill=steel)    # spout
+    rect(d, 40, 4, 56, 8, (0xD9, 0xCB, 0xA6))  # cutting board
+    rect(d, 58, 2, 64, 10, (0xC7, 0x52, 0x46))  # jar
+    return img
+
+
 def workbench_sprite(rng: random.Random) -> Image.Image:
     img = Image.new("RGBA", (76, 44), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -451,8 +496,17 @@ JACKET = (0x4A, 0x6B, 0x7A)
 PANTS = (0x3A, 0x3F, 0x4A)
 BOOTS = (0x33, 0x2A, 0x20)
 
+NPC_PALETTES = {
+    "npc_merta": ((0x54, 0x40, 0x2C), (0x8A, 0x6F, 0x4A)),   # store owner: timber apron
+    "npc_otto": ((0xE8, 0xA5, 0x4B), (0xD9, 0x7B, 0x4F)),    # harbor keeper: slicker yellow
+    "npc_rafe": ((0x4A, 0x4A, 0x4E), (0x5A, 0x62, 0x5C)),    # repair worker: shop grays
+    "npc_inge": ((0x6B, 0x5A, 0x7A), (0x8A, 0x7B, 0x96)),    # elder: lavender shawl
+    "npc_pippa": ((0x4F, 0x6B, 0x4A), (0x6B, 0x8F, 0x5E)),   # kid: moss cap
+}
 
-def _char_base(d: ImageDraw.ImageDraw, ox: int, oy: int, step: int, facing: str) -> None:
+
+def _char_base(d: ImageDraw.ImageDraw, ox: int, oy: int, step: int, facing: str,
+               hat: tuple, jacket: tuple) -> None:
     leg_a = 1 if step == 1 else (-1 if step == 2 else 0)
     # boots
     if facing in ("down", "up"):
@@ -467,36 +521,46 @@ def _char_base(d: ImageDraw.ImageDraw, ox: int, oy: int, step: int, facing: str)
         rect(d, ox + 7 + front, oy + 19, ox + 11 + front, oy + 25, PANTS)
         rect(d, ox + 9 - front, oy + 19, ox + 13 - front, oy + 25, PANTS)
     # jacket body
-    rect(d, ox + 4, oy + 8, ox + 16, oy + 20, JACKET)
-    rect(d, ox + 4, oy + 8, ox + 16, oy + 10, shade(JACKET, 1.1))
+    rect(d, ox + 4, oy + 8, ox + 16, oy + 20, jacket)
+    rect(d, ox + 4, oy + 8, ox + 16, oy + 10, shade(jacket, 1.1))
     # arms
     arm_swing = leg_a if facing in ("down", "up") else 0
-    rect(d, ox + 2, oy + 9 + max(0, arm_swing), ox + 4, oy + 17 + max(0, arm_swing), shade(JACKET, 0.85))
-    rect(d, ox + 16, oy + 9 + max(0, -arm_swing), ox + 18, oy + 17 + max(0, -arm_swing), shade(JACKET, 0.85))
+    rect(d, ox + 2, oy + 9 + max(0, arm_swing), ox + 4, oy + 17 + max(0, arm_swing), shade(jacket, 0.85))
+    rect(d, ox + 16, oy + 9 + max(0, -arm_swing), ox + 18, oy + 17 + max(0, -arm_swing), shade(jacket, 0.85))
     # head
     rect(d, ox + 6, oy + 1, ox + 14, oy + 8, SKIN)
     if facing == "down":
-        rect(d, ox + 6, oy + 1, ox + 14, oy + 4, BEANIE)
-        rect(d, ox + 5, oy + 3, ox + 15, oy + 5, shade(BEANIE, 0.85))
+        rect(d, ox + 6, oy + 1, ox + 14, oy + 4, hat)
+        rect(d, ox + 5, oy + 3, ox + 15, oy + 5, shade(hat, 0.85))
         d.point((ox + 8, oy + 6), fill=(0x29, 0x20, 0x15))
         d.point((ox + 12, oy + 6), fill=(0x29, 0x20, 0x15))
     elif facing == "up":
-        rect(d, ox + 6, oy + 1, ox + 14, oy + 8, shade(BEANIE, 0.9))
+        rect(d, ox + 6, oy + 1, ox + 14, oy + 8, shade(hat, 0.9))
     else:  # left profile
-        rect(d, ox + 6, oy + 1, ox + 14, oy + 4, BEANIE)
-        rect(d, ox + 5, oy + 3, ox + 15, oy + 5, shade(BEANIE, 0.85))
+        rect(d, ox + 6, oy + 1, ox + 14, oy + 4, hat)
+        rect(d, ox + 5, oy + 3, ox + 15, oy + 5, shade(hat, 0.85))
         rect(d, ox + 5, oy + 5, ox + 7, oy + 8, SKIN)
         d.point((ox + 7, oy + 6), fill=(0x29, 0x20, 0x15))
 
 
-def player_sheet(rng: random.Random) -> Image.Image:
+def _character_sheet(hat: tuple, jacket: tuple) -> Image.Image:
     cell_w, cell_h = 20, 28
     img = Image.new("RGBA", (cell_w * 3, cell_h * 4), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for row, facing in enumerate(["down", "up", "left", "right"]):
         for col, step in enumerate([0, 1, 2]):
-            _char_base(d, col * cell_w, row * cell_h, step, facing)
+            _char_base(d, col * cell_w, row * cell_h, step, facing, hat, jacket)
     return img
+
+
+def player_sheet(rng: random.Random) -> Image.Image:
+    return _character_sheet(BEANIE, JACKET)
+
+
+def _npc_sheet_factory(hat: tuple, jacket: tuple):
+    def builder(rng: random.Random) -> Image.Image:
+        return _character_sheet(hat, jacket)
+    return builder
 
 
 # ---------------------------------------------------------------------------
@@ -518,6 +582,7 @@ def main() -> None:
         "bush": bush,
         "parcel": parcel,
         "marker_flag": marker_flag,
+        "woodpile": woodpile,
     }
     furniture = {
         "bed": bed_sprite,
@@ -527,13 +592,18 @@ def main() -> None:
         "rug": rug_sprite,
         "mat": mat_sprite,
         "workbench": workbench_sprite,
+        "heater": heater_sprite,
+        "kitchen": kitchen_sprite,
     }
     batches = {
         OUT_PROPS / "buildings": buildings,
         OUT_PROPS / "town": props,
         OUT_PROPS / "furniture": furniture,
         OUT_UI: {"paper_panel": paper_panel},
-        OUT_CHARACTERS: {"player_sheet": player_sheet},
+        OUT_CHARACTERS: dict(
+            {"player_sheet": player_sheet},
+            **{name: _npc_sheet_factory(*palette) for name, palette in NPC_PALETTES.items()},
+        ),
     }
     for folder, batch in batches.items():
         folder.mkdir(parents=True, exist_ok=True)

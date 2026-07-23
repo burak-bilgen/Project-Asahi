@@ -6,3 +6,4 @@ extends Resource
 @export var title: String
 @export_multiline var description: String
 @export var cost_money: int = 0
+@export var cost_materials: Dictionary = {}

@@ -13,6 +13,7 @@ var map_id: StringName = &"home"
 var spawn_id: StringName = &"bedroom_door"
 var money: int = 45
 var reputation: int = 0
+var materials: Dictionary = {}
 var active_job_id: StringName = &""
 var job_objective_index: int = 0
 var purchased_upgrades: Array[StringName] = []
@@ -34,6 +35,7 @@ func reset_to_defaults() -> void:
 	spawn_id = &"bedroom_door"
 	money = 45
 	reputation = 0
+	materials.clear()
 	active_job_id = &""
 	job_objective_index = 0
 	purchased_upgrades.clear()
@@ -65,6 +67,7 @@ func to_save_data() -> Dictionary:
 		"spawn_id": String(spawn_id),
 		"money": money,
 		"reputation": reputation,
+		"materials": materials.duplicate(),
 		"active_job_id": String(active_job_id),
 		"job_objective_index": job_objective_index,
 		"purchased_upgrades": purchased_upgrades.map(func(id: StringName) -> String: return String(id)),
@@ -78,6 +81,9 @@ func apply_save_data(data: Dictionary) -> void:
 	spawn_id = StringName(data.get("spawn_id", spawn_id))
 	money = maxi(0, int(data.get("money", money)))
 	reputation = maxi(0, int(data.get("reputation", reputation)))
+	materials.clear()
+	for key: Variant in data.get("materials", {}):
+		materials[StringName(key)] = maxi(0, int(data["materials"][key]))
 	active_job_id = StringName(data.get("active_job_id", active_job_id))
 	job_objective_index = maxi(0, int(data.get("job_objective_index", job_objective_index)))
 	purchased_upgrades.clear()
