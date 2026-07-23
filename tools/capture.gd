@@ -19,6 +19,10 @@ func _initialize() -> void:
 
 	await _capture("title")
 	_press_start()
+	# Deterministic capture state regardless of any save file.
+	var job_system := _get_or_add("res://scripts/systems/jobs/job_system.gd", &"JobSystem")
+	_state.reset_to_defaults()
+	job_system.cancel_job()
 	_state.time_minutes = 600
 	_router.change_map(&"home", &"bedroom_door")
 	await _settle()
@@ -26,6 +30,12 @@ func _initialize() -> void:
 	_router.change_map(&"town", &"home_road")
 	await _settle()
 	await _capture("town_day")
+	_main._on_job_board_opened()
+	await _settle(8)
+	await _capture("job_panel")
+	job_system.accept_job(&"harbor_supply_delivery")
+	await _settle(8)
+	await _capture("town_job_active")
 	_state.time_minutes = 1110
 	await _settle()
 	await _capture("town_sunset")

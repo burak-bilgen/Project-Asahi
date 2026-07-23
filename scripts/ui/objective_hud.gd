@@ -14,8 +14,12 @@ func _process(delta: float) -> void:
 	if game_state == null:
 		text = ""
 		return
+	var job_system: Variant = get_node_or_null("/root/JobSystem")
+	var objective_text := "Visit the job board"
+	if job_system != null:
+		objective_text = job_system.get_objective_text()
 	if game_state.active_job_id != &"":
-		text = "CURRENT JOB\n%s" % game_state.get_objective_text()
+		text = "CURRENT JOB\n%s" % objective_text
 	else:
-		text = game_state.get_objective_text()
+		text = objective_text
 	UiTheme.fade_if_covered(self, _player, delta)

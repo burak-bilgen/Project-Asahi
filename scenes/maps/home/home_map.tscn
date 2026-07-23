@@ -109,6 +109,7 @@ glow_energy = 0.55
 [node name="ExitToTown" type="Area2D" parent="Interactables"]
 position = Vector2(320, 288)
 script = ExtResource("3_exit")
+prompt_text = "[E] Go to Town"
 destination_map = &"town"
 destination_spawn = &"home_road"
 
@@ -146,5 +147,4 @@ position = Vector2(258, 254)
 script = ExtResource("2_bounds")
 walkable_rect = Rect2(164, 52, 312, 256)
 
-[connection signal="body_entered" from="Interactables/ExitToTown" to="Interactables/ExitToTown" method="_on_body_entered"]
-[connection signal="body_exited" from="Interactables/ExitToTown" to="Interactables/ExitToTown" method="_on_body_exited"]
+

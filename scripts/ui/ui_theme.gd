@@ -42,12 +42,12 @@ static func _button_box(fill: Color) -> StyleBoxFlat:
 	style.set_corner_radius_all(3)
 	return style
 
-## HUD panels fade out when the player walks underneath them (the map is
+## HUD panels fade out when the player comes near them (the map is
 ## screen-sized, so panels and play space share the same canvas).
 static func fade_if_covered(control: Control, player: Node2D, delta: float) -> void:
 	if player == null:
 		return
 	var screen_pos: Vector2 = player.get_global_transform_with_canvas().origin
-	var covered := control.get_rect().grow(20.0).has_point(screen_pos)
+	var covered := control.get_rect().grow(72.0).has_point(screen_pos)
 	var target := 0.3 if covered else 1.0
 	control.modulate.a = move_toward(control.modulate.a, target, delta * 6.0)

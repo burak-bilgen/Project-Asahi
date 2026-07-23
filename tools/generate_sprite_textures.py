@@ -307,6 +307,27 @@ def bush(rng: random.Random) -> Image.Image:
     return img
 
 
+def parcel(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (16, 14), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    box, tape = (0xA8, 0x7A, 0x5C), (0x8A, 0x6F, 0x4A)
+    rect(d, 1, 2, 15, 13, box)
+    rect(d, 7, 2, 9, 13, tape)
+    d.line([(1, 4), (14, 4)], fill=shade(box, 0.85))
+    rect(d, 10, 6, 14, 9, (0xD9, 0xCB, 0xA6))  # shipping label
+    return img
+
+
+def marker_flag(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (14, 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pole, flag = (0x4A, 0x38, 0x28), (0xE8, 0xA5, 0x4B)
+    rect(d, 2, 2, 4, 23, pole)
+    d.polygon([(4, 2), (13, 5), (4, 9)], fill=flag)
+    rect(d, 0, 21, 6, 24, shade(pole, 0.8))
+    return img
+
+
 # ---------------------------------------------------------------------------
 # Home furniture.
 # ---------------------------------------------------------------------------
@@ -476,6 +497,8 @@ def main() -> None:
         "trash_bin": trash_bin,
         "rock": rock,
         "bush": bush,
+        "parcel": parcel,
+        "marker_flag": marker_flag,
     }
     furniture = {
         "bed": bed_sprite,

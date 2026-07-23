@@ -4,9 +4,11 @@ extends Node2D
 @onready var pause_panel: Control = $Interface/PausePanel
 @onready var pause_settings: Control = $Interface/PausePanel/SettingsPanel
 @onready var continue_button: Button = $Interface/TitleScreen/Menu/ContinueButton
+@onready var job_panel: Control = $Interface/JobBoardPanel
 @onready var _save_service: Variant = get_node_or_null("/root/SaveService")
 @onready var _game_state: Variant = get_node_or_null("/root/GameState")
 @onready var _scene_router: Variant = get_node_or_null("/root/SceneRouter")
+@onready var _event_bus: Variant = get_node_or_null("/root/EventBus")
 
 func _ready() -> void:
 	pause_panel.hide()
@@ -18,6 +20,9 @@ func _ready() -> void:
 		_scene_router.register_host(self)
 		_scene_router.change_map(_game_state.map_id, _game_state.spawn_id)
 	continue_button.disabled = _save_service == null or not _save_service.has_save()
+	if _event_bus != null:
+		_event_bus.job_board_opened.connect(_on_job_board_opened)
+	job_panel.closed.connect(_on_job_panel_closed)
 	title_screen.show()
 	$Interface/StatusHud.hide()
 	$Interface/ObjectiveHud.hide()
@@ -36,14 +41,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_start_game()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("accept_job") and $Interface/JobBoardPanel.visible:
-		if _game_state != null:
-			_game_state.accept_delivery_job()
-		$Interface/JobBoardPanel.hide()
-		get_viewport().set_input_as_handled()
-		return
 	if event.is_action_pressed("pause"):
-		_toggle_pause()
+		if job_panel.visible:
+			_on_job_panel_closed()
+		else:
+			_toggle_pause()
 		get_viewport().set_input_as_handled()
 
 func _toggle_pause() -> void:
@@ -78,10 +80,18 @@ func _start_new_game() -> void:
 func _apply_ui_theme() -> void:
 	for button: Button in $Interface.find_children("*", "Button", true, true):
 		UiTheme.apply_button_style(button)
-	$Interface/JobBoardPanel.add_theme_stylebox_override("panel", UiTheme.panel_style())
 	$Interface/TitleScreen/Settings/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
 	$Interface/PausePanel/Center/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
 	pause_settings.add_theme_stylebox_override("panel", UiTheme.panel_style())
+
+func _on_job_board_opened() -> void:
+	job_panel.show()
+	$Player.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _on_job_panel_closed() -> void:
+	job_panel.hide()
+	if not title_screen.visible:
+		$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
 
 func _on_continue_pressed() -> void:
 	_start_game()

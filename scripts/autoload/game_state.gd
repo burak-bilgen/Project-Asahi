@@ -12,7 +12,9 @@ var weather_id: StringName = &"clear"
 var map_id: StringName = &"home"
 var spawn_id: StringName = &"bedroom_door"
 var money: int = 45
+var reputation: int = 0
 var active_job_id: StringName = &""
+var job_objective_index: int = 0
 var _time_remainder: float = 0.0
 
 func _process(delta: float) -> void:
@@ -30,7 +32,9 @@ func reset_to_defaults() -> void:
 	map_id = &"home"
 	spawn_id = &"bedroom_door"
 	money = 45
+	reputation = 0
 	active_job_id = &""
+	job_objective_index = 0
 	_time_remainder = 0.0
 
 func get_day_name() -> String:
@@ -50,20 +54,6 @@ func set_paused(value: bool) -> void:
 	is_paused = value
 	get_tree().paused = value
 
-func accept_delivery_job() -> void:
-	if active_job_id != &"":
-		return
-	active_job_id = &"harbor_supply_delivery"
-	# Defensive lookup keeps this script loadable without autoloads (tests).
-	var event_bus: Variant = get_node_or_null("/root/EventBus")
-	if event_bus != null:
-		event_bus.job_accepted.emit(active_job_id)
-
-func get_objective_text() -> String:
-	if active_job_id == &"harbor_supply_delivery":
-		return "Deliver supplies to the harbor shed"
-	return "Visit the job board"
-
 func to_save_data() -> Dictionary:
 	return {
 		"day": day,
@@ -72,7 +62,9 @@ func to_save_data() -> Dictionary:
 		"map_id": String(map_id),
 		"spawn_id": String(spawn_id),
 		"money": money,
+		"reputation": reputation,
 		"active_job_id": String(active_job_id),
+		"job_objective_index": job_objective_index,
 	}
 
 func apply_save_data(data: Dictionary) -> void:
@@ -82,4 +74,6 @@ func apply_save_data(data: Dictionary) -> void:
 	map_id = StringName(data.get("map_id", map_id))
 	spawn_id = StringName(data.get("spawn_id", spawn_id))
 	money = maxi(0, int(data.get("money", money)))
+	reputation = maxi(0, int(data.get("reputation", reputation)))
 	active_job_id = StringName(data.get("active_job_id", active_job_id))
+	job_objective_index = maxi(0, int(data.get("job_objective_index", job_objective_index)))

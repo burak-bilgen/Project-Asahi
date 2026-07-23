@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps/town_map.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
@@ -6,6 +6,9 @@
 [ext_resource type="Script" path="res://scripts/maps/job_board.gd" id="5_board"]
 [ext_resource type="Texture2D" path="res://assets/art/effects/light_gradient.png" id="6_glow"]
 [ext_resource type="Script" path="res://scripts/systems/time/night_light.gd" id="7_nightlight"]
+[ext_resource type="Script" path="res://scripts/components/objective_point.gd" id="20_objpoint"]
+[ext_resource type="Texture2D" path="res://assets/art/props/town/parcel.png" id="21_parcel"]
+[ext_resource type="Texture2D" path="res://assets/art/props/town/marker_flag.png" id="22_flag"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/player_cabin.png" id="8_cabin"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/general_store.png" id="9_store"]
 [ext_resource type="Texture2D" path="res://assets/art/props/buildings/repair_shed.png" id="10_shed"]
@@ -36,6 +39,12 @@ size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="bin_shape"]
 size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="parcel_shape"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="dropoff_shape"]
+size = Vector2(30, 26)
 
 [node name="MapRoot" type="Node2D"]
 script = ExtResource("1_map")
@@ -244,6 +253,7 @@ offset = Vector2(-12, -18)
 [node name="JobBoard" type="Area2D" parent="Interactables"]
 position = Vector2(346, 96)
 script = ExtResource("5_board")
+prompt_text = "[E] Check jobs"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/JobBoard"]
 shape = SubResource("board_shape")
@@ -264,6 +274,7 @@ visible = false
 [node name="ExitToHome" type="Area2D" parent="Interactables"]
 position = Vector2(95, 116)
 script = ExtResource("4_exit")
+prompt_text = "[E] Go Home"
 destination_map = &"home"
 destination_spawn = &"bedroom_door"
 
@@ -280,6 +291,63 @@ theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 12
 text = "[E] Go Home"
+horizontal_alignment = 1
+visible = false
+
+[node name="ParcelPoint" type="Area2D" parent="Interactables"]
+position = Vector2(386, 116)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Pick up supplies"
+target_id = &"parcel"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/ParcelPoint"]
+shape = SubResource("parcel_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/ParcelPoint"]
+texture = ExtResource("21_parcel")
+centered = false
+offset = Vector2(-8, -14)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/ParcelPoint"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Pick up supplies"
+horizontal_alignment = 1
+visible = false
+
+[node name="HarborDropoff" type="Area2D" parent="Interactables"]
+position = Vector2(583, 112)
+script = ExtResource("20_objpoint")
+prompt_text = "[E] Deliver supplies"
+target_id = &"harbor_dropoff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/HarborDropoff"]
+shape = SubResource("dropoff_shape")
+
+[node name="Visual" type="Sprite2D" parent="Interactables/HarborDropoff"]
+position = Vector2(16, 4)
+texture = ExtResource("22_flag")
+centered = false
+offset = Vector2(-7, -22)
+visible = false
+
+[node name="Prompt" type="Label" parent="Interactables/HarborDropoff"]
+offset_left = -70.0
+offset_top = 12.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Deliver supplies"
 horizontal_alignment = 1
 visible = false
 
@@ -301,7 +369,4 @@ position = Vector2(354, 292)
 script = ExtResource("2_bounds")
 walkable_rect = Rect2(16, 112, 608, 192)
 
-[connection signal="body_entered" from="Interactables/JobBoard" to="Interactables/JobBoard" method="_on_body_entered"]
-[connection signal="body_exited" from="Interactables/JobBoard" to="Interactables/JobBoard" method="_on_body_exited"]
-[connection signal="body_entered" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_entered"]
-[connection signal="body_exited" from="Interactables/ExitToHome" to="Interactables/ExitToHome" method="_on_body_exited"]
+

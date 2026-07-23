@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="JobDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/job_definition.gd" id="1_definition"]
+[ext_resource type="Script" path="res://scripts/resources/job_objective_definition.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="obj_collect"]
+script = ExtResource("2_objective")
+type = &"collect"
+map_id = &"town"
+target_id = &"parcel"
+text = "Pick up the supplies at the job board"
+
+[sub_resource type="Resource" id="obj_deliver"]
+script = ExtResource("2_objective")
+type = &"deliver"
+map_id = &"town"
+target_id = &"harbor_dropoff"
+text = "Deliver the supplies to the harbor office"
+
+[resource]
+script = ExtResource("1_definition")
+id = &"harbor_supply_delivery"
+title = "Harbor Supply Run"
+description = "The harbor office is short on stock again. Carry a crate of supplies down from the job board before the evening boats."
+reward_money = 25
+reward_reputation = 1
+min_reputation = 0
+objectives = [SubResource("obj_collect"), SubResource("obj_deliver")]
