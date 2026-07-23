@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/ui/intro_panel.gd" id="10_intropanel"]
 [ext_resource type="Texture2D" path="res://assets/art/effects/rain_streak.png" id="11_rain"]
 [ext_resource type="Script" path="res://scripts/systems/time/rain_overlay.gd" id="12_rainscript"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="13_settings"]
 
 [sub_resource type="ParticleProcessMaterial" id="rain_material"]
 direction = Vector3(0.12, 1, 0)
@@ -113,35 +114,10 @@ visible = false
 
 [node name="Panel" type="Panel" parent="Interface/TitleScreen/Settings"]
 offset_left = 170.0
-offset_top = 140.0
+offset_top = 130.0
 offset_right = 470.0
-offset_bottom = 280.0
-
-[node name="Title" type="Label" parent="Interface/TitleScreen/Settings/Panel"]
-offset_left = 20.0
-offset_top = 14.0
-offset_right = 280.0
-offset_bottom = 38.0
-theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
-theme_override_font_sizes/font_size = 16
-text = "SETTINGS"
-
-[node name="Text" type="Label" parent="Interface/TitleScreen/Settings/Panel"]
-offset_left = 20.0
-offset_top = 50.0
-offset_right = 280.0
-offset_bottom = 76.0
-theme_override_colors/font_color = Color(0.32, 0.26, 0.18, 1)
-theme_override_font_sizes/font_size = 12
-text = "Audio and accessibility controls
-will live here."
-
-[node name="BackButton" type="Button" parent="Interface/TitleScreen/Settings/Panel"]
-offset_left = 178.0
-offset_top = 96.0
-offset_right = 280.0
-offset_bottom = 126.0
-text = "BACK"
+offset_bottom = 290.0
+script = ExtResource("13_settings")
 
 [node name="Hint" type="Label" parent="Interface/TitleScreen"]
 offset_left = 110.0
@@ -245,36 +221,11 @@ text = "SAVE AND QUIT"
 
 [node name="SettingsPanel" type="Panel" parent="Interface/PausePanel"]
 visible = false
-offset_left = 200.0
-offset_top = 110.0
-offset_right = 440.0
-offset_bottom = 260.0
-
-[node name="Title" type="Label" parent="Interface/PausePanel/SettingsPanel"]
-offset_left = 16.0
-offset_top = 14.0
-offset_right = 224.0
-offset_bottom = 38.0
-theme_override_colors/font_color = Color(0.161, 0.125, 0.082, 1)
-theme_override_font_sizes/font_size = 16
-text = "SETTINGS"
-
-[node name="Text" type="Label" parent="Interface/PausePanel/SettingsPanel"]
-offset_left = 16.0
-offset_top = 48.0
-offset_right = 224.0
-offset_bottom = 90.0
-theme_override_colors/font_color = Color(0.32, 0.26, 0.18, 1)
-theme_override_font_sizes/font_size = 12
-text = "Audio and accessibility controls
-will live here."
-
-[node name="BackButton" type="Button" parent="Interface/PausePanel/SettingsPanel"]
-offset_left = 130.0
+offset_left = 180.0
 offset_top = 100.0
-offset_right = 224.0
-offset_bottom = 132.0
-text = "BACK"
+offset_right = 460.0
+offset_bottom = 270.0
+script = ExtResource("13_settings")
 
 [node name="DebugOverlay" type="CanvasLayer" parent="."]
 layer = 3
@@ -304,8 +255,8 @@ text = "DEBUG"
 [connection signal="pressed" from="Interface/TitleScreen/Menu/NewGameButton" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="Interface/TitleScreen/Menu/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Interface/TitleScreen/Menu/QuitButton" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="Interface/TitleScreen/Settings/Panel/BackButton" to="." method="_on_settings_back_pressed"]
+[connection signal="closed" from="Interface/TitleScreen/Settings/Panel" to="." method="_on_settings_back_pressed"]
 [connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/SettingsButton" to="." method="_on_pause_settings_pressed"]
 [connection signal="pressed" from="Interface/PausePanel/Center/Panel/VBox/SaveQuitButton" to="." method="_on_save_quit_pressed"]
-[connection signal="pressed" from="Interface/PausePanel/SettingsPanel/BackButton" to="." method="_on_pause_settings_back_pressed"]
+[connection signal="closed" from="Interface/PausePanel/SettingsPanel" to="." method="_on_pause_settings_back_pressed"]

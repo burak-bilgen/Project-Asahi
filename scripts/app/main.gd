@@ -92,9 +92,7 @@ func _on_intro_closed() -> void:
 func _apply_ui_theme() -> void:
 	for button: Button in $Interface.find_children("*", "Button", true, true):
 		UiTheme.apply_button_style(button)
-	$Interface/TitleScreen/Settings/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
 	$Interface/PausePanel/Center/Panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
-	pause_settings.add_theme_stylebox_override("panel", UiTheme.panel_style())
 
 func _on_job_board_opened() -> void:
 	job_panel.show()

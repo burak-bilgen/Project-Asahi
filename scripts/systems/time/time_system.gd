@@ -22,6 +22,9 @@ func rollover() -> void:
 
 func sleep_to_next_day() -> void:
 	var scene_router := get_node_or_null("/root/SceneRouter")
+	var audio_service: Variant = get_node_or_null("/root/AudioService")
+	if audio_service != null:
+		audio_service.play_sfx(&"sleep")
 	if scene_router == null:
 		rollover()
 		return

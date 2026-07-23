@@ -42,6 +42,9 @@ func purchase(upgrade_id: StringName) -> bool:
 		var material := StringName(key)
 		game_state.materials[material] = int(game_state.materials.get(material, 0)) - int(definition.cost_materials[key])
 	game_state.purchased_upgrades.append(upgrade_id)
+	var audio_service: Variant = get_node_or_null("/root/AudioService")
+	if audio_service != null:
+		audio_service.play_sfx(&"purchase")
 	var event_bus := _bus()
 	if event_bus != null:
 		event_bus.money_changed.emit(game_state.money, -definition.cost_money)

@@ -78,6 +78,7 @@ func accept_job(job_id: StringName) -> bool:
 		return false
 	game_state.active_job_id = job_id
 	game_state.job_objective_index = 0
+	_sfx(&"ui_confirm")
 	var event_bus := _bus()
 	if event_bus != null:
 		event_bus.job_accepted.emit(job_id)
@@ -90,6 +91,7 @@ func cancel_job() -> bool:
 	var job_id: StringName = game_state.active_job_id
 	game_state.active_job_id = &""
 	game_state.job_objective_index = 0
+	_sfx(&"ui_confirm")
 	var event_bus := _bus()
 	if event_bus != null:
 		event_bus.job_cancelled.emit(job_id)
@@ -103,6 +105,8 @@ func try_advance(target_id: StringName) -> bool:
 	game_state.job_objective_index += 1
 	if game_state.job_objective_index >= definition.objectives.size():
 		_complete_job(definition)
+	else:
+		_sfx(&"pickup")
 	return true
 
 func _complete_job(definition: JobDefinition) -> void:
@@ -115,6 +119,7 @@ func _complete_job(definition: JobDefinition) -> void:
 	var job_id: StringName = game_state.active_job_id
 	game_state.active_job_id = &""
 	game_state.job_objective_index = 0
+	_sfx(&"job_complete")
 	var event_bus := _bus()
 	if event_bus != null:
 		event_bus.money_changed.emit(game_state.money, definition.reward_money)
@@ -144,3 +149,8 @@ func _state() -> Node:
 
 func _bus() -> Node:
 	return get_node_or_null("/root/EventBus")
+
+func _sfx(sfx_id: StringName) -> void:
+	var audio_service: Variant = get_node_or_null("/root/AudioService")
+	if audio_service != null:
+		audio_service.play_sfx(sfx_id)
