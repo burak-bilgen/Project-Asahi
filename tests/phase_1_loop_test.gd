@@ -9,6 +9,7 @@ func _initialize() -> void:
 	var scene_router := _get_or_add("res://scripts/autoload/scene_router.gd", &"SceneRouter")
 	var game_state := _get_or_add("res://scripts/autoload/game_state.gd", &"GameState")
 	var job_system := _get_or_add("res://scripts/systems/jobs/job_system.gd", &"JobSystem")
+	var upgrade_system := _get_or_add("res://scripts/systems/progression/upgrade_system.gd", &"UpgradeSystem")
 	var save_service := _get_or_add("res://scripts/autoload/save_service.gd", &"SaveService")
 
 	var main := MAIN_SCENE.instantiate()
@@ -61,6 +62,18 @@ func _initialize() -> void:
 	_expect(game_state.reputation == 1, "Reputation survives save/load.")
 	_expect(game_state.active_job_id == &"harbor_supply_delivery", "Active job survives save/load.")
 	_expect(game_state.job_objective_index == 0, "Objective index survives save/load.")
+
+	# Upgrade purchase flow (loaded state: money $70, job active).
+	_expect(upgrade_system.get_definitions().size() == 1, "One upgrade is defined.")
+	_expect(upgrade_system.can_purchase(&"workbench"), "Workbench is affordable after one job.")
+	_expect(upgrade_system.purchase(&"workbench"), "Purchase succeeds.")
+	_expect(game_state.money == 40, "Cost is deducted ($70 - $30).")
+	_expect(upgrade_system.is_purchased(&"workbench"), "Upgrade is owned.")
+	_expect(not upgrade_system.purchase(&"workbench"), "Second purchase is refused.")
+	_expect(save_service.save_game_state(game_state), "Save with upgrade succeeds.")
+	game_state.purchased_upgrades.clear()
+	_expect(save_service.load_game_state(game_state), "Load with upgrade succeeds.")
+	_expect(game_state.purchased_upgrades.has(&"workbench"), "Upgrade survives save/load.")
 	quit()
 
 func _get_or_add(script_path: String, node_name: StringName) -> Node:

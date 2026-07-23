@@ -15,6 +15,7 @@ var money: int = 45
 var reputation: int = 0
 var active_job_id: StringName = &""
 var job_objective_index: int = 0
+var purchased_upgrades: Array[StringName] = []
 var _time_remainder: float = 0.0
 
 func _process(delta: float) -> void:
@@ -35,6 +36,7 @@ func reset_to_defaults() -> void:
 	reputation = 0
 	active_job_id = &""
 	job_objective_index = 0
+	purchased_upgrades.clear()
 	_time_remainder = 0.0
 
 func get_day_name() -> String:
@@ -65,6 +67,7 @@ func to_save_data() -> Dictionary:
 		"reputation": reputation,
 		"active_job_id": String(active_job_id),
 		"job_objective_index": job_objective_index,
+		"purchased_upgrades": purchased_upgrades.map(func(id: StringName) -> String: return String(id)),
 	}
 
 func apply_save_data(data: Dictionary) -> void:
@@ -77,3 +80,6 @@ func apply_save_data(data: Dictionary) -> void:
 	reputation = maxi(0, int(data.get("reputation", reputation)))
 	active_job_id = StringName(data.get("active_job_id", active_job_id))
 	job_objective_index = maxi(0, int(data.get("job_objective_index", job_objective_index)))
+	purchased_upgrades.clear()
+	for id: Variant in data.get("purchased_upgrades", []):
+		purchased_upgrades.append(StringName(id))

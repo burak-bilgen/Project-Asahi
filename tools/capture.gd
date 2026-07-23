@@ -27,6 +27,12 @@ func _initialize() -> void:
 	_router.change_map(&"home", &"bedroom_door")
 	await _settle()
 	await _capture("home_day")
+	# Buy the workbench for the before/after check.
+	var upgrade_system := _get_or_add("res://scripts/systems/progression/upgrade_system.gd", &"UpgradeSystem")
+	_state.money = 70
+	upgrade_system.purchase(&"workbench")
+	await _settle(4)
+	await _capture("home_upgraded")
 	_router.change_map(&"town", &"home_road")
 	await _settle()
 	await _capture("town_day")

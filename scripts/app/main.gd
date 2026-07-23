@@ -5,6 +5,7 @@ extends Node2D
 @onready var pause_settings: Control = $Interface/PausePanel/SettingsPanel
 @onready var continue_button: Button = $Interface/TitleScreen/Menu/ContinueButton
 @onready var job_panel: Control = $Interface/JobBoardPanel
+@onready var upgrade_panel: Control = $Interface/UpgradePanel
 @onready var _save_service: Variant = get_node_or_null("/root/SaveService")
 @onready var _game_state: Variant = get_node_or_null("/root/GameState")
 @onready var _scene_router: Variant = get_node_or_null("/root/SceneRouter")
@@ -22,7 +23,9 @@ func _ready() -> void:
 	continue_button.disabled = _save_service == null or not _save_service.has_save()
 	if _event_bus != null:
 		_event_bus.job_board_opened.connect(_on_job_board_opened)
+		_event_bus.upgrade_shop_opened.connect(_on_upgrade_shop_opened)
 	job_panel.closed.connect(_on_job_panel_closed)
+	upgrade_panel.closed.connect(_on_upgrade_panel_closed)
 	title_screen.show()
 	$Interface/StatusHud.hide()
 	$Interface/ObjectiveHud.hide()
@@ -44,6 +47,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if job_panel.visible:
 			_on_job_panel_closed()
+		elif upgrade_panel.visible:
+			_on_upgrade_panel_closed()
 		else:
 			_toggle_pause()
 		get_viewport().set_input_as_handled()
@@ -90,6 +95,15 @@ func _on_job_board_opened() -> void:
 
 func _on_job_panel_closed() -> void:
 	job_panel.hide()
+	if not title_screen.visible:
+		$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
+
+func _on_upgrade_shop_opened() -> void:
+	upgrade_panel.show()
+	$Player.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _on_upgrade_panel_closed() -> void:
+	upgrade_panel.hide()
 	if not title_screen.visible:
 		$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps/home_map.gd" id="1_map"]
 [ext_resource type="Script" path="res://scripts/maps/map_bounds.gd" id="2_bounds"]
@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/furniture/crates.png" id="9_crates"]
 [ext_resource type="Texture2D" path="res://assets/art/props/furniture/rug.png" id="10_rug"]
 [ext_resource type="Texture2D" path="res://assets/art/props/furniture/mat.png" id="11_mat"]
+[ext_resource type="Script" path="res://scripts/components/upgrade_zone_marker.gd" id="12_zone"]
+[ext_resource type="Script" path="res://scripts/maps/upgrade_spot.gd" id="13_spot"]
+[ext_resource type="Script" path="res://scripts/components/upgrade_visual.gd" id="14_upvisual"]
+[ext_resource type="Texture2D" path="res://assets/art/props/furniture/workbench.png" id="15_workbench"]
 
 [sub_resource type="RectangleShape2D" id="bed_shape"]
 size = Vector2(72, 44)
@@ -23,6 +27,12 @@ size = Vector2(64, 36)
 
 [sub_resource type="RectangleShape2D" id="exit_shape"]
 size = Vector2(44, 30)
+
+[sub_resource type="RectangleShape2D" id="spot_shape"]
+size = Vector2(80, 76)
+
+[sub_resource type="RectangleShape2D" id="workbench_shape"]
+size = Vector2(72, 40)
 
 [node name="MapRoot" type="Node2D"]
 script = ExtResource("1_map")
@@ -93,8 +103,26 @@ position = Vector2(32, 18)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Props/DiningTable/Solid"]
 shape = SubResource("table_shape")
 
-[node name="UpgradeZone" type="Marker2D" parent="Props"]
-position = Vector2(424, 258)
+[node name="UpgradeZone" type="Node2D" parent="Props"]
+position = Vector2(384, 220)
+script = ExtResource("12_zone")
+upgrade_id = &"workbench"
+
+[node name="Workbench" type="Node2D" parent="Props"]
+position = Vector2(388, 222)
+visible = false
+script = ExtResource("14_upvisual")
+upgrade_id = &"workbench"
+
+[node name="Sprite" type="Sprite2D" parent="Props/Workbench"]
+texture = ExtResource("15_workbench")
+centered = false
+
+[node name="Solid" type="StaticBody2D" parent="Props/Workbench"]
+position = Vector2(38, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Workbench/Solid"]
+shape = SubResource("workbench_shape")
 
 [node name="InteriorLight" type="PointLight2D" parent="Props"]
 position = Vector2(320, 180)
@@ -105,6 +133,27 @@ script = ExtResource("5_nightlight")
 glow_energy = 0.55
 
 [node name="Interactables" type="Node2D" parent="."]
+
+[node name="UpgradeSpot" type="Area2D" parent="Interactables"]
+position = Vector2(424, 258)
+script = ExtResource("13_spot")
+prompt_text = "[E] Plan improvements"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/UpgradeSpot"]
+shape = SubResource("spot_shape")
+
+[node name="Prompt" type="Label" parent="Interactables/UpgradeSpot"]
+offset_left = -80.0
+offset_top = -30.0
+offset_right = 80.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "[E] Plan improvements"
+horizontal_alignment = 1
+visible = false
 
 [node name="ExitToTown" type="Area2D" parent="Interactables"]
 position = Vector2(320, 288)

@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/ui/objective_hud.gd" id="6_objective"]
 [ext_resource type="Script" path="res://scripts/systems/time/day_lighting.gd" id="7_daylight"]
 [ext_resource type="Script" path="res://scripts/ui/job_board_panel.gd" id="8_jobpanel"]
+[ext_resource type="Script" path="res://scripts/ui/upgrade_panel.gd" id="9_upgradepanel"]
 
 [node name="Main" type="Node2D"]
 process_mode = 3
@@ -157,6 +158,14 @@ offset_right = 630.0
 offset_bottom = 330.0
 visible = false
 script = ExtResource("8_jobpanel")
+
+[node name="UpgradePanel" type="Panel" parent="Interface"]
+offset_left = 150.0
+offset_top = 60.0
+offset_right = 630.0
+offset_bottom = 320.0
+visible = false
+script = ExtResource("9_upgradepanel")
 
 [node name="PausePanel" type="Control" parent="Interface"]
 anchors_preset = 15

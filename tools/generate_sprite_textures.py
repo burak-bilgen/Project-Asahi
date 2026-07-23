@@ -405,6 +405,25 @@ def mat_sprite(rng: random.Random) -> Image.Image:
     return img
 
 
+def workbench_sprite(rng: random.Random) -> Image.Image:
+    img = Image.new("RGBA", (76, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    wood, dark, metal = (0x6E, 0x51, 0x38), (0x54, 0x40, 0x2C), (0x7A, 0x75, 0x68)
+    rect(d, 2, 14, 74, 22, wood)          # thick top
+    rect(d, 2, 14, 74, 16, shade(wood, 1.15))
+    rect(d, 6, 22, 12, 42, dark)         # legs
+    rect(d, 64, 22, 70, 42, dark)
+    rect(d, 12, 34, 64, 38, shade(dark, 1.1))  # stretcher
+    rect(d, 8, 8, 16, 14, metal)         # vise
+    rect(d, 10, 5, 14, 9, shade(metal, 0.85))
+    rect(d, 30, 10, 34, 14, (0xC7, 0x52, 0x46))  # hammer head
+    rect(d, 33, 8, 35, 12, (0x8A, 0x6F, 0x4A))   # handle
+    rect(d, 46, 11, 58, 13, shade(metal, 1.1))   # saw blade
+    rect(d, 58, 9, 62, 15, dark)                # saw handle
+    speckle(d, rng, (4, 16, 72, 21), 8, [shade(wood, 0.9)])
+    return img
+
+
 # ---------------------------------------------------------------------------
 # UI paper panel (StyleBoxTexture with timber frame).
 # ---------------------------------------------------------------------------
@@ -507,6 +526,7 @@ def main() -> None:
         "crates": crates_sprite,
         "rug": rug_sprite,
         "mat": mat_sprite,
+        "workbench": workbench_sprite,
     }
     batches = {
         OUT_PROPS / "buildings": buildings,
