@@ -5,3 +5,6 @@
 # Local tooling
 tools/.venv/
 tools/captures/
+
+.DS_Store
+*.log
