@@ -8,3 +8,6 @@ tools/captures/
 
 .DS_Store
 *.log
+
+project-asahi-spec/00_AI_AGENT_KICKOFF_PROMPT.md
+project-asahi-spec/09_AI_Agent_Rules.md
